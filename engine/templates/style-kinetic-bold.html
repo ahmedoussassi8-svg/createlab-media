@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../fonts/Anton.ttf)}
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk.ttf);font-weight:300 700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a;color:#fff;font-family:Anton}
+.a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
+#bgc{position:absolute;inset:0;background:#0a0a0a}
+.mq{position:absolute;left:0;font-size:220px;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;letter-spacing:4px}
+.W{font-size:210px;line-height:.9;text-transform:uppercase;letter-spacing:1px}
+.box{background:#2E5BFF;color:#fff;padding:0 34px 10px}
+.sub{font-family:SG;font-size:50px;font-weight:500;color:#cfd6ff;letter-spacing:-.5px;text-transform:none}
+.no{font-family:SG;font-size:40px;font-weight:700;color:#2E5BFF;letter-spacing:6px}
+.giant{font-size:300px;line-height:.85;text-transform:uppercase}
+.cb{width:220px;height:220px;border:12px solid #fff;border-radius:34px}
+.sw{position:absolute;width:150px;height:150px;border-radius:50%;left:-75px;top:-75px;border:6px solid #0a0a0a}
+.tab{width:520px;height:700px;border-radius:44px;background:#1b1b1b;border:10px solid #2a2a2a;box-shadow:0 50px 100px rgba(0,0,0,.6);padding:34px;overflow:hidden}
+.tpg{width:100%;height:100%;border-radius:16px;background:#f4f1ea;padding:36px}
+.tl{height:18px;border-radius:9px;background:#d9d4c8;margin-bottom:22px}
+.mini{position:absolute;width:190px;height:260px;border-radius:12px;background:#f4f1ea;top:-130px;padding:22px}
+.mini .tl{height:10px;margin-bottom:12px}
+.flash{position:absolute;inset:0;background:#2E5BFF;opacity:0}
+#grain{position:absolute;left:-20px;top:-20px;width:1120px;height:1960px;opacity:.07;mix-blend-mode:screen;pointer-events:none}
+.ol{color:transparent;-webkit-text-stroke:4px #fff}
+</style></head><body>
+<div id="bgc"></div>
+<div class="mq" id="mq1" style="top:180px">CREATE LAB • CREATE LAB • CREATE LAB • CREATE LAB •</div>
+<div class="mq" id="mq2" style="top:1500px">DIGITAL PRODUCTS • DIGITAL PRODUCTS • DIGITAL PRODUCTS •</div>
+<div id="stage">
+ <div class="a W" id="h1">Stop selling</div>
+ <div class="a W box" id="h2">raw</div>
+ <div class="a W" id="h3">Canva templates</div>
+ <div class="a W" id="d1" style="color:#0a0a0a">Do this</div>
+ <div class="a W" id="d2" style="color:#2E5BFF">instead.</div>
+ <!-- steps -->
+ <div class="a no" id="n1">STEP 01</div><div class="a giant" id="w1">Check</div><div class="a sub" id="s1">the license before anything else</div>
+ <div class="a cb" id="cb"><svg width="196" height="196" viewBox="0 0 196 196" style="position:absolute;left:0;top:0"><path id="ck" d="M40 100 L82 142 L158 58" stroke="#2E5BFF" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200"/></svg></div>
+ <div class="a no" id="n2">STEP 02</div><div class="a giant" id="w2">Rebrand</div><div class="a sub" id="s2">your fonts, colors &amp; cover</div>
+ <div class="a" id="swr" style="width:0;height:0"><div class="sw" id="sw1" style="background:#2E5BFF"></div><div class="sw" id="sw2" style="background:#f4f1ea"></div><div class="sw" id="sw3" style="background:#ffd166"></div><div id="aa" style="position:absolute;left:-100px;top:-120px;font-family:SG;font-weight:700;font-size:170px;color:#fff;width:200px;text-align:center">Aa</div></div>
+ <div class="a no" id="n3">STEP 03</div><div class="a giant" id="w3">Mockup</div><div class="a sub" id="s3">show it in real use</div>
+ <div class="a tab" id="tab"><div class="tpg"><div style="height:200px;border-radius:12px;background:linear-gradient(135deg,#2E5BFF,#8fa6ff);margin-bottom:30px"></div><div class="tl"></div><div class="tl" style="width:70%"></div><div class="tl"></div><div class="tl" style="width:55%"></div><div class="tl"></div><div class="tl" style="width:80%"></div></div></div>
+ <div class="a no" id="n4">STEP 04</div><div class="a giant" id="w4">Preview</div><div class="a sub" id="s4">5 real pages in your listing</div>
+ <div class="a" id="film" style="width:0;height:0"></div>
+ <!-- payoff -->
+ <div class="a W" id="q1" style="font-size:150px">That's how</div>
+ <div class="a W" id="q2" style="font-size:150px">buyers trust</div>
+ <div class="a W box" id="q3" style="font-size:150px">a stranger.</div>
+ <!-- end -->
+ <div class="a W ol" id="e1" style="font-size:170px">Save this</div>
+ <div class="a sub" id="e2" style="color:#fff">Comment</div>
+ <div class="a W box" id="e3" style="font-size:230px">Roadmap</div>
+ <div class="a sub" id="e4">I'll DM you the full 4-step roadmap</div>
+ <div class="a no" id="e5" style="color:#fff;letter-spacing:10px;font-size:34px">CREATE LAB</div>
+</div>
+<div class="flash" id="fl"></div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="../lib.js"></script>
+<script>
+makeGrain(document.getElementById('grain'),255);
+const $=id=>document.getElementById(id);
+const BT=0.46875, B=k=>k*BT;
+const film=$('film');
+for(let i=0;i<7;i++){const m=document.createElement('div');m.className='mini';m.innerHTML='<div style="height:70px;border-radius:6px;background:'+(i%2?'#2E5BFF':'#ffd166')+';margin-bottom:14px"></div><div class="tl"></div><div class="tl" style="width:70%"></div><div class="tl"></div><div class="tl" style="width:50%"></div>';film.appendChild(m);}
+const T={d:B(4),s1:B(7),s2:B(11),s3:B(15),s4:B(19),q:B(23),end:B(27)};
+function slam(t,ti,to,s0=1.7){ if(t<ti) return {o:0}; const u=E.oExpo((t-ti)/0.32); let p={s:lerp(s0,1,u),o:cl((t-ti)/0.06),b:10*(1-u)};
+  if(to!=null&&t>to){const v=E.iCub((t-to)/0.16); if(v>=1) return {o:0}; p.s*=1+0.5*v; p.o*=1-v; p.b+=20*v;} return p;}
+function beatPunch(t,t0,t1){ if(t<t0||t>t1) return 1; const ph=((t-t0)%BT); return 1+0.035*Math.exp(-ph*14);}
+function seek(t){
+ $('mq1').style.transform=`translateX(${-((t*120)%600)}px)`; $('mq2').style.transform=`translateX(${-600+((t*120)%600)}px)`;
+ // invert bg for "do this instead"
+ const inv=t>=T.d&&t<T.s1; $('bgc').style.background=inv?'#f4f1ea':'#0a0a0a';
+ // camera shake on beats
+ const k=Math.floor(t/BT), ph=t-k*BT, sh=Math.exp(-ph*18)*10;
+ const sx=(hash(k)*2-1)*sh, sy=(hash(k+9)*2-1)*sh;
+ let zoom=beatPunch(t,0,T.end+10); $('stage').style.transform=`translate(${sx}px,${sy}px) scale(${zoom})`;
+ // hook (frame0 readable)
+ let p=slam(t,-1,T.d-0.02); set($('h1'),{...p,y:-250,s:(p.s||1)*0.8});
+ p=slam(t,-1,T.d-0.02); set($('h2'),{...p,y:-40,r:-3});
+ p=slam(t,-1,T.d-0.02); set($('h3'),{...p,y:180,s:(p.s||1)*0.62});
+ p=slam(t,T.d,T.s1-0.02); set($('d1'),{...p,y:-110});
+ p=slam(t,B(5),T.s1-0.02); set($('d2'),{...p,y:110});
+ // steps
+ const st=[['1',T.s1],['2',T.s2],['3',T.s3],['4',T.s4]];
+ st.forEach(([n,a],i)=>{const b=a+4*BT-0.02;
+   let q=env(t,a,b,{dy:60,bl:8,d:.4,ody:-60,od:.15}); set($('n'+n),{...q,y:q.y-520});
+   q=slam(t,a,b,1.5); set($('w'+n),{...q,y:-350});
+   q=env(t,a+BT,b,{dy:50,bl:10,d:.4,ody:-40,od:.15}); set($('s'+n),{...q,y:q.y-150});
+ });
+ // visuals
+ let q=env(t,T.s1+0.1,T.s2-0.02,{dy:200,s0:.6,bl:10,d:.5,od:.15}); set($('cb'),{...q,s:(q.s||1)*1.4,y:q.y+260,r:-8*(1-E.oCub((t-T.s1)/0.6))});
+ $('ck').setAttribute('stroke-dashoffset',200*(1-E.oCub(seg(t,T.s1+BT*2,T.s1+BT*2+0.3))));
+ q=env(t,T.s2+0.1,T.s3-0.02,{dy:200,bl:10,d:.5,od:.15}); set($('swr'),{...q,s:(q.s||1)*1.3,y:q.y+280});
+ const sp=t-T.s2; [['sw1',0],['sw2',1],['sw3',2]].forEach(([id,i])=>{const ang=(i*2.094)+E.ioCub(seg(t,T.s2+BT*2,T.s2+BT*3))*2.094; $(id).style.transform=`translate(${Math.cos(ang)*230}px,${Math.sin(ang)*150}px) scale(${E.oBack(seg(sp,0.1+i*0.08,0.5+i*0.08))})`;});
+ $('aa').style.fontFamily=(t>T.s2+BT*2.5)?'Anton':'SG';
+ q=env(t,T.s3+0.08,T.s4-0.02,{dy:600,s0:.85,bl:16,d:.6,od:.15}); set($('tab'),{...q,s:(q.s||1)*0.85,y:q.y+330,r:lerp(-14,-4,E.oCub((t-T.s3)/1.6))});
+ q=env(t,T.s4+0.08,T.q-0.02,{dy:0,bl:10,d:.4,od:.15}); set($('film'),{...q,s:(q.s||1)*1.3,y:q.y+280});
+ [...film.children].forEach((m,i)=>{const x=(i-3)*230-((t-T.s4)*260); const u=E.oBack(seg(t,T.s4+0.1+i*0.05,T.s4+0.5+i*0.05)); m.style.left=(x-95)+'px'; m.style.transform=`translateY(${(1-u)*300}px) rotate(${(i%2?3:-3)}deg)`; m.style.opacity=cl(u*1.5);});
+ // payoff
+ p=slam(t,T.q,T.end-0.02); set($('q1'),{...p,y:-230});
+ p=slam(t,T.q+BT,T.end-0.02); set($('q2'),{...p,y:-40});
+ p=slam(t,T.q+BT*2,T.end-0.02); set($('q3'),{...p,y:160,r:-2});
+ // end
+ p=slam(t,T.end,null); set($('e1'),{...p,y:-480});
+ p=env(t,T.end+BT,null,{dy:40,bl:10,d:.4}); set($('e2'),{...p,y:p.y-150});
+ p=slam(t,T.end+BT*1.5,null,2); set($('e3'),{...p,y:40,r:-2});
+ p=env(t,T.end+BT*3,null,{dy:40,bl:10,d:.5}); set($('e4'),{...p,y:p.y+260});
+ p=env(t,T.end+BT*4,null,{dy:30,bl:8,d:.5}); set($('e5'),{...p,y:p.y+560});
+ // blue flash on section cuts (2 frames)
+ let f=0; for(const c of [T.d,T.s1,T.s2,T.s3,T.s4,T.q,T.end]){const d=t-c; if(d>=0&&d<0.07) f=0.85*(1-d/0.07);} $('fl').style.opacity=f;
+ const g=$('grain'); g.style.transform=`translate(${(hash(Math.floor(t*30))*20-10)}px,${(hash(Math.floor(t*30)+7)*20-10)}px)`;
+}
+seek(0);
+</script></body></html>

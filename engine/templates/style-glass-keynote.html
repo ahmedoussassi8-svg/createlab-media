@@ -1,0 +1,129 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FDFDFB;font-family:Inter;color:#1E2F52}
+.a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
+#bg{position:absolute;inset:0;overflow:hidden;opacity:.85}
+.blob{position:absolute;left:540px;top:960px;border-radius:50%;filter:blur(110px)}
+#bgf{position:absolute;inset:0}
+#stage{position:absolute;inset:0}
+.h1{font-size:84px;font-weight:700;letter-spacing:-3px}
+.h2{font-size:112px;font-weight:800;letter-spacing:-4px;color:#2F6BFF}
+.pill{font-size:30px;font-weight:600;padding:16px 30px;border-radius:999px;background:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 10px 40px rgba(41,67,118,.12);backdrop-filter:blur(20px);color:#294376;letter-spacing:.5px}
+.mid{font-size:84px;font-weight:700;letter-spacing:-2.5px;text-align:center;line-height:1.08;white-space:normal;width:900px}
+.blue{color:#2F6BFF}
+.card{width:880px;height:600px;border-radius:56px;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(230,240,250,.55));border:2px solid rgba(255,255,255,.95);box-shadow:0 40px 90px rgba(30,47,82,.18),inset 0 1px 0 #fff;backdrop-filter:blur(34px) saturate(1.5);padding:56px 64px;white-space:normal}
+.tag{display:inline-block;font-size:26px;font-weight:700;letter-spacing:3px;color:#2F6BFF;background:rgba(47,107,255,.09);padding:12px 22px;border-radius:999px}
+.ct{font-size:104px;font-weight:800;letter-spacing:-4px;margin-top:26px;line-height:1}
+.cs{font-size:34px;font-weight:500;color:#6b7d9e;margin-top:14px}
+.row{display:flex;align-items:center;gap:26px;font-size:40px;font-weight:600;margin-top:34px}
+.ic{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:#fff;flex:none}
+.ok{background:linear-gradient(160deg,#4ED6A0,#2fb985)} .no{background:linear-gradient(160deg,#9aa7bd,#75839c)}
+.foot{font-size:28px;color:#6b7d9e;font-weight:500}
+.win{width:860px;height:700px;border-radius:44px;background:rgba(255,255,255,.75);border:2px solid #fff;box-shadow:0 40px 90px rgba(30,47,82,.2);backdrop-filter:blur(30px);overflow:hidden;white-space:normal}
+.bar{height:84px;display:flex;align-items:center;gap:14px;padding:0 34px;border-bottom:1.5px solid rgba(30,47,82,.08)}
+.dot{width:20px;height:20px;border-radius:50%;background:#d5deea}
+.fn{margin-left:22px;font-size:28px;font-weight:600;color:#294376}
+.ln{height:24px;border-radius:12px;background:#e3eaf3;margin:30px 50px 0}
+.hl{position:absolute;left:50px;top:0;height:64px;border-radius:14px;background:rgba(47,107,255,.14)}
+.hlt{position:absolute;left:72px;top:12px;font-size:32px;font-weight:700;color:#1E2F52}
+#end{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#294376 0%,#132550 45%,#0a1530 100%)}
+.cm{font-size:44px;font-weight:600;color:#B7CFEB;letter-spacing:1px}
+.big{font-size:170px;font-weight:900;letter-spacing:-6px;background:linear-gradient(180deg,#fff 20%,#B7CFEB);-webkit-background-clip:text;color:transparent}
+.glass{width:900px;height:330px;border-radius:70px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);box-shadow:0 0 120px rgba(60,200,240,.18),inset 0 1px 0 rgba(255,255,255,.3)}
+.wm{font-size:40px;font-weight:800;color:#fff;letter-spacing:-1px}
+.wm span{color:#3CC8F0}
+#grain{position:absolute;left:-20px;top:-20px;width:1120px;height:1960px;opacity:.05;mix-blend-mode:multiply;pointer-events:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="bg">
+ <div class="blob" id="b1" style="width:900px;height:900px;background:#B7CFEB"></div>
+ <div class="blob" id="b2" style="width:700px;height:700px;background:#9fc0ff"></div>
+ <div class="blob" id="b3" style="width:600px;height:600px;background:#c6f0ff"></div>
+</div>
+<div id="stage">
+ <div class="a pill" id="pill">Read this before you resell</div>
+ <div class="a h1" id="h1">Bought a PLR template?</div>
+ <div class="a h2" id="h2">Don't resell it yet.</div>
+ <div class="a mid" id="m1"><span class="blue">3 words</span> decide what you're allowed to sell.</div>
+ <div class="a card" id="c1"><span class="tag">01 · PERSONAL USE</span><div class="ct">Personal Use</div><div class="cs">The most common license on cheap templates</div>
+  <div class="row"><div class="ic ok">✓</div>Use it for yourself</div><div class="row"><div class="ic no">✕</div>Sell or share it</div></div>
+ <div class="a card" id="c2"><span class="tag">02 · PLR</span><div class="ct">PLR</div><div class="cs">Private Label Rights</div>
+  <div class="row"><div class="ic ok">✓</div>Edit &amp; rebrand it as yours</div><div class="row"><div class="ic ok">✓</div>Sell the finished product*</div></div>
+ <div class="a card" id="c3"><span class="tag">03 · MRR</span><div class="ct">MRR</div><div class="cs">Master Resell Rights</div>
+  <div class="row"><div class="ic ok">✓</div>Sell it to your buyers*</div><div class="row"><div class="ic ok">✓</div>Let them resell it too*</div></div>
+ <div class="a foot" id="foot">*Usually. Rights change from seller to seller.</div>
+ <div class="a mid" id="m2" style="font-size:76px">Every seller's terms<br>are <span class="blue">different.</span></div>
+ <div class="a win" id="win"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="fn">LICENSE.pdf</div></div>
+  <div class="ln" style="width:520px"></div><div class="ln" style="width:700px"></div><div class="ln" style="width:640px"></div>
+  <div style="position:relative;height:94px"><div class="hl" id="hl"></div><div class="hlt">✓ You may resell this product</div></div>
+  <div class="ln" style="width:600px"></div><div class="ln" style="width:720px"></div><div class="ln" style="width:480px"></div><div class="ln" style="width:660px"></div></div>
+ <div class="a mid" id="m3" style="font-size:64px">Read it <span class="blue">before</span> you sell.</div>
+ <svg class="a" id="cur" width="70" height="86" viewBox="0 0 70 86"><path d="M8 4 L8 66 L24 52 L35 78 L46 73 L35 48 L58 48 Z" fill="#1E2F52" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+</div>
+<div id="end">
+ <div class="a cm" id="e1">Want the full breakdown?</div>
+ <div class="a glass" id="e2"></div>
+ <div class="a cm" id="e3" style="color:#fff;font-size:40px">Comment</div>
+ <div class="a big" id="e4">LICENSE</div>
+ <div class="a cm" id="e5" style="font-size:34px">I'll send it to your DMs</div>
+ <div class="a wm" id="e6">Create<span>Lab</span></div>
+</div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="../lib.js"></script>
+<script>
+makeGrain(document.getElementById('grain'),255);
+const $=id=>document.getElementById(id);
+const B=k=>0.048+0.4838*k;
+const T={w1:B(5),c1:B(9),c2:B(14),c3:B(19),m2:B(24),end:B(28),dur:16.5};
+const words1=words($('m1')), words2=words($('m2')), words3=words($('m3'));
+function stagger(ws,t,t0,to){ws.forEach((w,i)=>{const ti=t0+i*0.06;const u=E.oExpo((t-ti)/0.55);
+  let o=cl((t-ti)/0.18), y=60*(1-u), b=12*(1-E.oCub((t-ti)/0.4));
+  if(t<ti){o=0} if(to!=null&&t>to){const v=E.iCub((t-to)/0.3);o*=1-v;y-=80*v;b+=14*v}
+  setW(w,{y,o,b});});}
+function seek(t){
+ // background drift
+ const bm=(id,x,y)=>{$(id).style.transform=`translate(-50%,-50%) translate(${x}px,${y}px)`};
+ bm('b1',-260+60*Math.sin(t*.35),-640+80*Math.cos(t*.3)); bm('b2',330+70*Math.cos(t*.4),420+60*Math.sin(t*.33)); bm('b3',-300+50*Math.sin(t*.5+1),820+70*Math.cos(t*.45));
+ // global push-in camera
+ const st=$('stage'); let camS=1+0.012*t, camY=0, smear=0;
+ // whip tilts at cuts
+ for(const c of [T.w1,T.c1,T.m2]){const d=t-c; if(d>-0.12&&d<0.14){const k=1-Math.abs(d)/0.14; smear=Math.max(smear,70*k); camY+=(d<0?-1:1)*-240*k*k;}}
+ st.style.transform=`translateY(${camY}px) scale(${camS})`;
+ document.getElementById('mbg').setAttribute('stdDeviation',`0 ${smear.toFixed(1)}`); st.style.filter=smear>1?'url(#mb)':'none';
+ // hook (frame 0 already readable)
+ let p=env(t,-1,T.w1-0.05,{ody:-260,od:0.22}); p.y+=-170; set($('pill'),{...p,y:p.y-130});
+ p=env(t,-1,T.w1-0.05,{ody:-260,od:0.22}); set($('h1'),{...p,y:p.y-150,s:p.s*(1.02-0.02*E.oCub(t/2))});
+ p=env(t,B(1),T.w1-0.05,{dy:120,s0:1.25,bl:20,ody:-260,od:0.22}); set($('h2'),{...p,y:p.y-20});
+ // 3 words
+ set($('m1'),{y:-40,o:(t>=T.w1-0.05&&t<T.c1+0.3)?1:0}); stagger(words1,t,T.w1,T.c1-0.25);
+ // cards stack
+ const cards=['c1','c2','c3'], ct=[T.c1,T.c2,T.c3];
+ cards.forEach((id,i)=>{ if(t<ct[i]||t>T.m2+0.3){set($(id),{o:0});return}
+   let q=env(t,ct[i],T.m2-0.25,{dy:520,s0:0.9,bl:24,d:0.75,ody:-300,obl:30,od:0.28});
+   const later=ct.filter((c,j)=>j>i&&t>c).length; let back=0; for(let j=i+1;j<3;j++){back+=E.oExpo((t-ct[j])/0.7)}
+   q.y+=40-150*back; q.s*=1-0.07*back; q.o*= (1-0.45*Math.min(back,1.3)); q.b=(q.b||0)+5*back;
+   set($(id),q); $(id).style.zIndex=10+i; });
+ p=env(t,T.c2+0.4,T.m2-0.25,{dy:30,bl:6}); set($('foot'),{...p,y:p.y+470});
+ // terms + license window
+ set($('m2'),{y:-560,o:(t>=T.m2-0.05&&t<T.end)?1:0}); stagger(words2,t,T.m2,T.end-0.25);
+ p=env(t,T.m2+0.2,T.end-0.2,{dy:400,s0:.92,bl:20,d:.8,ody:-200}); set($('win'),{...p,y:p.y+60,r:-2*(1-E.oCub((t-T.m2-0.2)/1.2))});
+ $('hl').style.width=(560*E.ioCub(seg(t,T.m2+1.15,T.m2+1.6)))+'px';
+ set($('m3'),{y:540,o:(t>=T.m2+1.0&&t<T.end)?1:0}); stagger(words3,t,T.m2+1.0,T.end-0.25);
+ // cursor
+ if(t>T.m2+0.45&&t<T.end-0.1){const u=E.oExpo((t-T.m2-0.45)/0.7); const cx=lerp(330,-200,u), cy=lerp(520,-30,u);
+   const press=(t>T.m2+1.08&&t<T.m2+1.2)?0.85:1; set($('cur'),{x:cx+60,y:cy+40,s:press,o:cl((t-T.m2-0.45)/0.15)});} else set($('cur'),{o:0});
+ // end card (hard cut)
+ const ee=$('end'); ee.style.opacity=t>=T.end?1:0;
+ if(t>=T.end){const z=1+0.015*(t-T.end);
+   p=env(t,T.end,null,{dy:40,bl:10,d:.5}); set($('e1'),{...p,y:p.y-330});
+   p=env(t,T.end+0.12,null,{s0:.8,dy:0,bl:20,d:.7}); set($('e2'),{...p,y:p.y+20,s:p.s*z});
+   p=env(t,T.end+0.25,null,{dy:30,bl:10,d:.5}); set($('e3'),{...p,y:p.y-60});
+   p=env(t,T.end+0.35,null,{s0:1.6,dy:0,bl:30,d:.6}); set($('e4'),{...p,y:p.y+50,s:p.s*z});
+   p=env(t,T.end+0.9,null,{dy:30,bl:8}); set($('e5'),{...p,y:p.y+290});
+   p=env(t,T.end+1.3,null,{dy:20,bl:8}); set($('e6'),{...p,y:p.y+560});}
+ // grain jitter
+ const g=$('grain'); g.style.transform=`translate(${(hash(Math.floor(t*30))*20-10)}px,${(hash(Math.floor(t*30)+7)*20-10)}px)`;
+}
+seek(0);
+</script></body></html>

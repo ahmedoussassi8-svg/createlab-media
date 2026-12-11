@@ -1,0 +1,38 @@
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const E={
+ oExpo:x=>{x=cl(x);return x>=1?1:1-Math.pow(2,-10*x)},
+ oCub:x=>{x=cl(x);return 1-Math.pow(1-x,3)},
+ iCub:x=>{x=cl(x);return x*x*x},
+ ioCub:x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},
+ oBack:x=>{x=cl(x);const c=1.7,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)},
+};
+const lerp=(a,b,u)=>a+(b-a)*u;
+function set(el,p){
+ const {x=0,y=0,s=1,o=1,b=0,r=0}=p;
+ el.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${r}deg) scale(${p.sx??s},${p.sy??s})`;
+ el.style.opacity=o; el.style.filter=b>0.15?`blur(${b.toFixed(2)}px)`:'none';
+ el.style.visibility=o<=0.001?'hidden':'visible';
+}
+// enter at ti (already moving), leave at to
+function env(t,ti,to,c={}){
+ const {dx=0,dy=90,s0=1.0,bl=16,d=0.6,od=0.32,ody=-90,odx=0,os=1,obl=18,r0=0}=c;
+ if(t<ti) return {o:0};
+ const u=E.oExpo((t-ti)/d);
+ let p={x:dx*(1-u),y:dy*(1-u),s:lerp(s0,1,u),o:cl((t-ti)/(d*0.35)),b:bl*(1-E.oCub((t-ti)/(d*0.7))),r:r0*(1-u)};
+ if(to!=null&&t>to){const v=E.iCub((t-to)/od); if(v>=1) return {o:0};
+  p.x+=odx*v; p.y+=ody*v; p.s*=lerp(1,os,v); p.o*=1-v; p.b+=obl*v;}
+ return p;
+}
+// seeded hash
+function hash(n){n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)}
+// grain tile
+function makeGrain(cv,alpha){const g=cv.getContext('2d');const w=cv.width,h=cv.height,id=g.createImageData(w,h);
+ for(let i=0;i<w*h;i++){const v=Math.floor(hash(i*0.731)*255);id.data[i*4]=v;id.data[i*4+1]=v;id.data[i*4+2]=v;id.data[i*4+3]=alpha;}g.putImageData(id,0,0);}
+function words(el){ // split text into word spans (keeps nested spans)
+ const out=[]; const walk=n=>{ for(const c of [...n.childNodes]){ if(c.nodeType===3){ const parts=c.textContent.split(/(\s+)/); const frag=document.createDocumentFragment();
+   for(const p of parts){ if(!p) continue; if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));continue;}
+    const s=document.createElement('span'); s.className='w'; s.textContent=p; s.style.display='inline-block'; frag.appendChild(s); out.push(s);} c.replaceWith(frag);} else walk(c);} };
+ walk(el); return out;}
+function setW(w,p){const {y=0,o=1,b=0,s=1}=p; w.style.transform=`translateY(${y}px) scale(${s})`; w.style.opacity=o; w.style.filter=b>0.15?`blur(${b}px)`:'none';}
+window.__ready=document.fonts.ready;

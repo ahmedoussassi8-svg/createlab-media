@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk.ttf);font-weight:300 700}
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F6F5F1;font-family:Inter;color:#111}
+.a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
+#dots{position:absolute;inset:-40px;background-image:radial-gradient(#d9d6cc 2px,transparent 2px);background-size:44px 44px;opacity:.7}
+.hd{font-family:SG;font-size:96px;font-weight:700;letter-spacing:-3px;text-align:center;line-height:1}
+.hl{background:linear-gradient(transparent 58%,#FFD166 58%);padding:0 6px}
+.bl{color:#2E5BFF}
+.step{font-family:SG;font-size:30px;font-weight:700;color:#fff;background:#111;padding:12px 26px;border-radius:999px;letter-spacing:2px}
+.card{width:820px;border-radius:44px;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.12),0 2px 0 rgba(0,0,0,.04);padding:34px;white-space:normal}
+.gal{position:relative;height:430px;border-radius:26px;background:#ECEAE3;overflow:hidden}
+.cover{position:absolute;left:50%;top:50%;width:250px;height:340px;margin:-170px 0 0 -125px;border-radius:12px;background:linear-gradient(160deg,#2E5BFF,#7d95ff);box-shadow:0 20px 40px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#fff;font-family:SG;font-weight:700;font-size:34px;text-align:center;line-height:1.1}
+.th{position:absolute;top:60px;width:180px;height:250px;border-radius:10px;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.14);padding:16px}
+.tl{height:10px;border-radius:5px;background:#e4e1d8;margin-bottom:11px}
+.ti{font-family:SG;font-size:50px;font-weight:700;letter-spacing:-1.5px;margin-top:30px;min-height:64px}
+.lic{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:600;color:#1a7f4e;background:#e3f6ec;border-radius:999px;padding:10px 22px;margin-top:16px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:30px;color:#666;font-weight:500}
+.price{font-family:SG;font-size:46px;font-weight:700;color:#111}
+.stat{display:flex;gap:28px;font-family:SG;font-weight:700;font-size:40px}
+.stat .v{color:#111}.stat .s{color:#E5484D}
+.caret{display:inline-block;width:4px;height:52px;background:#2E5BFF;vertical-align:middle;margin-left:4px}
+#grain{position:absolute;left:-20px;top:-20px;width:1120px;height:1960px;opacity:.035;mix-blend-mode:multiply;pointer-events:none}
+.big{font-family:SG;font-size:200px;font-weight:700;letter-spacing:-8px;color:#fff;background:#2E5BFF;padding:0 40px 14px;border-radius:40px}
+</style></head><body>
+<div id="dots"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage">
+ <div class="a hd" id="h1">Views but <span class="hl">zero sales?</span></div>
+ <div class="a step" id="st">FIX 1 / 3</div>
+ <div class="a hd" id="lbl" style="font-size:72px"></div>
+ <div class="a card" id="card">
+  <div class="gal" id="gal"><div class="cover" id="cov">Planner<br>Bundle</div></div>
+  <div class="ti" id="ti"></div>
+  <div class="lic" id="lic">✓ Commercial use · PLR license included</div>
+  <div class="meta"><div class="stat"><span class="v" id="views">2,481 views</span><span class="s" id="sales">0 sales</span></div><div class="price">$19</div></div>
+ </div>
+ <svg class="a" id="cur" width="70" height="86" viewBox="0 0 70 86"><path d="M8 4 L8 66 L24 52 L35 78 L46 73 L35 48 L58 48 Z" fill="#111" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+ <div class="a hd" id="f1">Fix trust <span class="bl">first.</span></div>
+ <div class="a hd" id="f2" style="font-size:70px;color:#666">Then spend on ads.</div>
+ <div class="a hd" id="e1" style="font-size:56px;color:#666">Want the checklist?</div>
+ <div class="a hd" id="e2" style="font-size:64px">Comment</div>
+ <div class="a big" id="e3">GUIDE</div>
+ <div class="a" id="e4" style="font-family:SG;font-weight:700;font-size:34px;letter-spacing:8px">CREATE LAB</div>
+</div>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="../lib.js"></script>
+<script>
+makeGrain(document.getElementById('grain'),255);
+const $=id=>document.getElementById(id);
+const BT=0.5, B=k=>k*BT;
+const T={f1:B(6),f2:B(13),f3:B(20),fin:B(27),end:B(30),dur:17.8};
+const gal=$('gal'); const ths=[];
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='th';d.innerHTML='<div style="height:80px;border-radius:6px;background:'+['#2E5BFF','#FFD166','#8fe3b8','#ff9fb2','#7d95ff'][i]+';margin-bottom:14px"></div><div class="tl"></div><div class="tl" style="width:70%"></div><div class="tl"></div><div class="tl" style="width:55%"></div>';gal.appendChild(d);ths.push(d);}
+const T1='Planner Bundle', T2='Budget Planner for New Moms';
+function seek(t){
+ $('dots').style.transform=`translateY(${-(t*14)%44}px)`;
+ // whip at fin & cuts
+ let smear=0,camY=0; for(const c of [T.fin,T.end]){const d=t-c; if(d>-0.12&&d<0.14){const k=1-Math.abs(d)/0.14; smear=Math.max(smear,60*k); camY+=(d<0?1:-1)*220*k*k;}}
+ $('stage').style.transform=`translateY(${camY}px) scale(${1+0.008*t})`; $('mbg').setAttribute('stdDeviation',`0 ${smear.toFixed(1)}`); $('stage').style.filter=smear>1?'url(#mb)':'none';
+ // headline: hook then fix labels
+ let p=env(t,-1,T.f1-0.1,{ody:-120,od:.25}); set($('h1'),{...p,y:p.y-560});
+ const labs=[[T.f1,'Show what\'s <span class="hl">inside.</span>'],[T.f2,'Say the <span class="hl">license.</span>'],[T.f3,'Talk to <span class="hl">one buyer.</span>']];
+ let cur=null; for(const L of labs){ if(t>=L[0]&&t<T.fin) cur=L; }
+ if(cur){ if($('lbl').dataset.h!==cur[1]){$('lbl').innerHTML=cur[1];$('lbl').dataset.h=cur[1];}
+   const nxt=labs.find(l=>l[0]>cur[0]); const to=(nxt?nxt[0]:T.fin)-0.1;
+   p=env(t,cur[0],to,{dy:60,bl:14,d:.5,ody:-60,od:.2}); set($('lbl'),{...p,y:p.y-560});
+   const n=labs.indexOf(cur)+1; $('st').textContent=`FIX ${n} / 3`; p=env(t,cur[0],to,{dy:30,bl:6,d:.4,od:.2}); set($('st'),{...p,y:p.y-690});
+ } else {set($('lbl'),{o:0}); set($('st'),{o:0});}
+ // card (on screen from frame 0)
+ p=env(t,-1,T.fin-0.05,{ody:-200,od:.25,obl:20}); set($('card'),{...p,y:p.y+130,r:Math.sin(t*0.8)*0.6});
+ // views counter ticks
+ const views=Math.floor(2481+Math.min(t,T.fin)*37); $('views').textContent=views.toLocaleString('en-US')+' views';
+ // FIX 1: gallery fills
+ const g=E.oExpo(seg(t,T.f1+0.4,T.f1+1.1)); $('cov').style.transform=`translateX(${-230*g}px) scale(${1-0.25*g})`;
+ ths.forEach((d,i)=>{const u=E.oBack(seg(t,T.f1+0.7+i*0.12,T.f1+1.15+i*0.12)); d.style.left=(330+i*72)+'px'; d.style.transform=`translateY(${(1-u)*400}px) rotate(${(i-2)*4}deg) scale(${0.56})`; d.style.transformOrigin='top left'; d.style.opacity=cl(u*2); d.style.zIndex=10-i;});
+ // FIX 2: license pill
+ const l=E.oBack(seg(t,T.f2+0.6,T.f2+1.0)); $('lic').style.transform=`scale(${l})`; $('lic').style.opacity=cl(l*2); $('lic').style.display=l>0.001?'inline-flex':'none';
+ // FIX 3: title rewrite (backspace then type)
+ let title=T1;
+ if(t>=T.f3+0.5){ const del=Math.floor(seg(t,T.f3+0.5,T.f3+1.0)*T1.length); title=T1.slice(0,T1.length-del);
+   if(t>=T.f3+1.05){ const k=Math.floor(seg(t,T.f3+1.05,T.f3+2.3)*T2.length); title=T2.slice(0,k);} }
+ const showCaret=(t>=T.f3+0.4&&t<T.f3+2.8&&Math.floor(t*3)%2===0);
+ $('ti').innerHTML=title+(showCaret?'<span class="caret"></span>':'');
+ // cursor: clicks the gallery, then license area, then title
+ const cp=[[T.f1+0.05,300,700],[T.f1+0.4,60,-100],[T.f2+0.1,60,-100],[T.f2+0.55,-230,220],[T.f3+0.1,-230,220],[T.f3+0.45,-260,150],[T.fin-0.2,-260,150]];
+ if(t>T.f1&&t<T.fin-0.1){ let x=cp[0][1],y=cp[0][2]; for(let i=0;i<cp.length-1;i++){ if(t>=cp[i][0]){ const u=E.ioCub(seg(t,cp[i][0],cp[i+1][0])); x=lerp(cp[i][1],cp[i+1][1],u); y=lerp(cp[i][2],cp[i+1][2],u);} }
+   const pr=[T.f1+0.42,T.f2+0.57,T.f3+0.47].some(c=>t>c&&t<c+0.1)?0.82:1; set($('cur'),{x:x+30,y:y+130,s:pr,o:cl((t-T.f1)/0.15)}); } else set($('cur'),{o:0});
+ // finale
+ p=env(t,T.fin,T.end-0.08,{dy:70,bl:16,ody:-120,od:.2}); set($('f1'),{...p,y:p.y-80});
+ p=env(t,T.fin+0.5,T.end-0.08,{dy:40,bl:12,ody:-120,od:.2}); set($('f2'),{...p,y:p.y+60});
+ if(t>=T.end){ p=env(t,T.end,null,{dy:40,bl:10}); set($('e1'),{...p,y:p.y-330});
+  p=env(t,T.end+0.15,null,{dy:40,bl:10}); set($('e2'),{...p,y:p.y-170});
+  p=env(t,T.end+0.3,null,{s0:1.6,dy:0,bl:26,d:.6}); set($('e3'),{...p,y:p.y+40,r:-3,s:p.s*(1+0.012*(t-T.end))});
+  p=env(t,T.end+1.0,null,{dy:20,bl:8}); set($('e4'),{...p,y:p.y+520}); } else ['e1','e2','e3','e4'].forEach(i=>set($(i),{o:0}));
+ const gr=$('grain'); gr.style.transform=`translate(${(hash(Math.floor(t*30))*20-10)}px,${(hash(Math.floor(t*30)+7)*20-10)}px)`;
+}
+seek(0);
+</script></body></html>
