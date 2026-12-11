@@ -50,3 +50,10 @@ function burst(ctx,t,t0,x,y,n,cols,spread=520,seed=1){ if(t<t0||t>t0+1.2) return
 function countUp(t,t0,t1,a,b){return Math.round(lerp(a,b,E.oCub(seg(t,t0,t1))))}
 function whip(stage,mbg,t,cuts,amp=220){let smear=0,camY=0;for(const c of cuts){const d=t-c;if(d>-0.12&&d<0.14){const k=1-Math.abs(d)/0.14;smear=Math.max(smear,60*k);camY+=(d<0?1:-1)*amp*k*k;}}
   mbg.setAttribute('stdDeviation',`0 ${smear.toFixed(1)}`); stage.style.filter=smear>1?'url(#mb)':'none'; return camY;}
+// ---- premium v3 ----
+function set3d(el,p){const {x=0,y=0,z=0,s=1,o=1,b=0,rx=0,ry=0,rz=0}=p;
+ el.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`;
+ el.style.opacity=o; el.style.filter=b>0.15?`blur(${b.toFixed(2)}px)`:'none'; el.style.visibility=o<=0.001?'hidden':'visible';}
+// moves the .sh child of el across it between t0 and t0+dur
+function shine(el,t,t0,dur=0.7){const s=el.querySelector(':scope > .sh'); if(!s) return; const u=seg(t,t0,t0+dur); s.style.left=(-60+180*E.ioCub(u))+'%'; s.style.opacity=(u>0&&u<1)?1:0;}
+function chromeText(el,t,t0,dur=1.1){el.style.backgroundPosition=`${100-100*E.ioCub(seg(t,t0,t0+dur))}% 0`;}

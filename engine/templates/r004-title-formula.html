@@ -1,101 +1,98 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../premium.css"><style>
 @font-face{font-family:Anton;src:url(../fonts/Anton.ttf)}
 @font-face{font-family:SG;src:url(../fonts/SpaceGrotesk.ttf);font-weight:300 700}
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F2EC;font-family:Anton;color:#0b0b0b}
+html,body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#F7F9FF 0%,#E9EFFF 60%,#DDE6FF 100%);font-family:Inter;color:#0B1230}
 .a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
-#grid{position:absolute;inset:-60px;background-image:linear-gradient(#e4e0d6 1.5px,transparent 1.5px),linear-gradient(90deg,#e4e0d6 1.5px,transparent 1.5px);background-size:90px 90px}
-.W{font-size:170px;line-height:.9;text-transform:uppercase}
-.box{background:#2E5BFF;color:#fff;padding:0 30px 10px}
-.sg{font-family:SG}
-.search{width:880px;height:120px;border-radius:60px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.1);display:flex;align-items:center;padding:0 46px;font-family:SG;font-size:44px;font-weight:500;color:#111;gap:24px}
-.res{width:880px;height:190px;border-radius:30px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.08);display:flex;align-items:center;gap:30px;padding:0 30px;font-family:SG;white-space:normal}
-.th{width:130px;height:130px;border-radius:18px;flex:none}
-.rt{font-size:40px;font-weight:700;color:#111;line-height:1.15}
-.rs{font-size:28px;color:#888;margin-top:8px}
-.stamp{font-family:Anton;font-size:96px;color:#E5484D;border:8px solid #E5484D;padding:0 26px;border-radius:16px;letter-spacing:3px}
-.blk{width:300px;height:250px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton;color:#fff;text-align:center;white-space:normal}
-.blk .k{font-size:84px;line-height:1}.blk .v{font-family:SG;font-weight:700;font-size:34px;margin-top:14px;line-height:1.1}
-.plus{font-size:110px;color:#0b0b0b}
-.tick{font-family:SG;font-weight:700;font-size:58px;display:flex;align-items:center;gap:22px}
-.tick i{display:inline-flex;width:70px;height:70px;border-radius:50%;background:#2E5BFF;color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:40px}
+#stage{position:absolute;inset:0}
+.W{font-family:Anton;font-size:160px;line-height:.92;text-transform:uppercase;letter-spacing:1px}
+.boxw{font-family:Anton;font-size:150px;line-height:1;text-transform:uppercase;color:#fff;padding:6px 38px 16px;border-radius:30px}
+.search{width:880px;height:128px;border-radius:64px;display:flex;align-items:center;padding:0 46px;font-family:SG;font-size:46px;font-weight:500;gap:24px}
+.res{width:880px;height:196px;border-radius:36px;display:flex;align-items:center;gap:30px;padding:0 32px;font-family:SG;white-space:normal}
+.th{width:132px;height:132px;border-radius:22px;flex:none;box-shadow:0 14px 30px rgba(0,0,0,.15)}
+.rt{font-size:40px;font-weight:700;line-height:1.15}
+.rs{font-size:28px;color:#7a86a8;margin-top:8px}
+.stamp{font-family:Anton;font-size:92px;color:#fff;background:linear-gradient(165deg,#ff6b72,#E5484D 50%,#b8262b);padding:4px 34px 12px;border-radius:22px;letter-spacing:3px;box-shadow:0 30px 60px rgba(229,72,77,.4),inset 0 2px 0 rgba(255,255,255,.5)}
+.blk{width:300px;height:280px;border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;white-space:normal}
+.blk .k{font-family:Anton;font-size:86px;line-height:1;position:relative;z-index:2}.blk .v{font-family:SG;font-weight:700;font-size:34px;margin-top:16px;line-height:1.1;position:relative;z-index:2;opacity:.95}
+.plus{font-family:Anton;font-size:110px;color:#2E5BFF}
+.tick{font-family:SG;font-weight:700;font-size:58px;display:flex;align-items:center;gap:24px}
+.tick i{display:inline-flex;width:74px;height:74px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:40px;color:#fff}
 .caret{display:inline-block;width:4px;height:50px;background:#2E5BFF;vertical-align:middle}
-#fx{position:absolute;inset:0}
-.flash{position:absolute;inset:0;background:#2E5BFF;opacity:0}
-#grain{position:absolute;left:-20px;top:-20px;width:1120px;height:1960px;opacity:.04;mix-blend-mode:multiply;pointer-events:none}
+.lab{font-family:Inter;font-size:40px;font-weight:800;letter-spacing:8px;color:#2E5BFF}
 </style></head><body>
-<div id="grid"></div>
+<div class="glow" id="g1" style="width:1000px;height:1000px;background:#b7c9ff"></div>
+<div class="glow" id="g2" style="width:800px;height:800px;background:#cfe9ff"></div>
+<div class="glow" id="g3" style="width:600px;height:600px;background:#9fb6ff;opacity:.6"></div>
 <svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
-<div id="stage">
- <div class="a sg" id="h0" style="font-size:44px;font-weight:700;color:#2E5BFF;letter-spacing:4px">THE REAL REASON</div>
+<div id="stage" class="p3d">
+ <div class="a lab" id="h0">THE REAL REASON</div>
  <div class="a W" id="h1">Your title is why</div>
- <div class="a W box" id="h2">nobody clicks</div>
- <div class="a search" id="sb"><span style="font-size:50px">⌕</span><span id="q"></span></div>
- <div class="a res" id="r1"><div class="th" style="background:linear-gradient(135deg,#ffd166,#ffb3c1)"></div><div><div class="rt">Ultimate Monthly Budget Planner for Busy Families</div><div class="rs">Printable · Canva · 42 pages</div></div></div>
- <div class="a res" id="r2"><div class="th" style="background:#ddd"></div><div><div class="rt" style="color:#999">Planner Bundle</div><div class="rs">Digital download</div></div></div>
+ <div class="a boxw tile-blue refl" id="h2">nobody clicks<div class="sh"></div></div>
+ <div class="a search gloss" id="sb"><span style="font-size:50px;color:#2E5BFF;position:relative">⌕</span><span id="q" style="position:relative"></span></div>
+ <div class="a res gloss" id="r1"><div class="th" style="background:linear-gradient(135deg,#ffd166,#ffb3c1)"></div><div style="position:relative"><div class="rt">Ultimate Monthly Budget Planner for Busy Families</div><div class="rs">Printable · Canva · 42 pages</div></div></div>
+ <div class="a res gloss" id="r2"><div class="th" style="background:#d9dce6;box-shadow:none"></div><div style="position:relative"><div class="rt" style="color:#a0a7bb">Planner Bundle</div><div class="rs">Digital download</div></div></div>
  <div class="a stamp" id="st">TOO VAGUE</div>
- <div class="a W" id="f0" style="font-size:120px">Use this formula</div>
- <div class="a blk" id="b1" style="background:#0b0b0b"><div class="k">WHO</div><div class="v" id="v1">new moms</div></div>
+ <div class="a lab" id="f0">USE THIS FORMULA</div>
+ <div class="a blk tile-ink refl" id="b1"><div class="k">WHO</div><div class="v" id="v1">new moms</div><div class="sh"></div></div>
  <div class="a plus" id="p1">+</div>
- <div class="a blk" id="b2" style="background:#2E5BFF"><div class="k">WHAT</div><div class="v" id="v2">budget planner</div></div>
+ <div class="a blk tile-blue refl" id="b2"><div class="k">WHAT</div><div class="v" id="v2">budget planner</div><div class="sh"></div></div>
  <div class="a plus" id="p2">+</div>
- <div class="a blk" id="b3" style="background:#0b0b0b"><div class="k">RESULT</div><div class="v" id="v3">track every bill</div></div>
- <div class="a res" id="r3" style="height:230px"><div class="th" style="background:linear-gradient(135deg,#2E5BFF,#8fa6ff)"></div><div><div class="rt" id="nt" style="font-size:42px"></div><div class="rs">Printable · Canva · instant download</div></div></div>
- <div class="a tick" id="k1"><i>✓</i>Clear</div><div class="a tick" id="k2"><i>✓</i>Specific</div><div class="a tick" id="k3"><i>✓</i>Searchable</div>
- <div class="a sg" id="e1" style="font-size:56px;font-weight:700">Want 10 title examples?</div>
- <div class="a sg" id="e2" style="font-size:50px;color:#666">Comment</div>
- <div class="a W box" id="e3" style="font-size:230px">TITLE</div>
- <div class="a sg" id="e4" style="font-size:34px;font-weight:700;letter-spacing:10px">CREATE LAB</div>
+ <div class="a blk tile-ink refl" id="b3"><div class="k">RESULT</div><div class="v" id="v3">track every bill</div><div class="sh"></div></div>
+ <div class="a res gloss" id="r3" style="height:236px"><div class="th" style="background:linear-gradient(135deg,#2E5BFF,#8fa6ff)"></div><div style="position:relative"><div class="rt" id="nt" style="font-size:42px"></div><div class="rs">Printable · Canva · instant download</div></div><div class="sh"></div></div>
+ <div class="a tick" id="k1"><i class="tile-blue">✓</i>Clear</div><div class="a tick" id="k2"><i class="tile-blue">✓</i>Specific</div><div class="a tick" id="k3"><i class="tile-blue">✓</i>Searchable</div>
+ <div class="a" id="e1" style="font-family:Inter;font-size:60px;font-weight:800;letter-spacing:-2px">Want 10 title examples?</div>
+ <div class="a lab" id="e2">COMMENT</div>
+ <div class="a boxw tile-blue refl" id="e3" style="font-size:240px;padding:10px 60px 26px;border-radius:50px">TITLE<div class="sh"></div></div>
+ <div class="a" id="e4" style="font-family:Inter;font-size:32px;font-weight:800;letter-spacing:12px;color:#0B1230">CREATE LAB</div>
 </div>
-<canvas id="fx" width="1080" height="1920"></canvas>
-<div class="flash" id="fl"></div>
-<canvas id="grain" width="540" height="960"></canvas>
 <script src="../lib.js"></script>
 <script>
-makeGrain(document.getElementById('grain'),255);
-const $=id=>document.getElementById(id); const ctx=$('fx').getContext('2d');
+const $=id=>document.getElementById(id);
 const BT=0.5,B=k=>k*BT;
 const T={s:B(4),f:B(9),n:B(16),end:B(24)};
 const Q='budget planner', NT='Budget Planner for New Moms | Track Every Bill';
-function slam(t,ti,to,s0=1.7){ if(t<ti) return {o:0}; const u=E.oExpo((t-ti)/0.32); let p={s:lerp(s0,1,u),o:cl((t-ti)/0.06),b:10*(1-u)};
-  if(to!=null&&t>to){const v=E.iCub((t-to)/0.18); if(v>=1) return {o:0}; p.s*=1+0.4*v; p.o*=1-v; p.b+=18*v;} return p;}
+function slam(t,ti,to,s0=1.6){ if(t<ti) return {o:0}; const u=E.oExpo((t-ti)/0.4); let p={s:lerp(s0,1,u),o:cl((t-ti)/0.08),b:12*(1-u)};
+  if(to!=null&&t>to){const v=E.iCub((t-to)/0.2); if(v>=1) return {o:0}; p.s*=1+0.3*v; p.o*=1-v; p.b+=18*v;} return p;}
+function glows(t){$('g1').style.transform=`translate(-50%,-50%) translate(${-260+90*Math.sin(t*.35)}px,${-520+70*Math.cos(t*.3)}px)`;
+ $('g2').style.transform=`translate(-50%,-50%) translate(${300+80*Math.cos(t*.4)}px,${480+60*Math.sin(t*.33)}px)`;
+ $('g3').style.transform=`translate(-50%,-50%) translate(${60*Math.sin(t*.5)}px,${40+50*Math.cos(t*.42)}px)`;}
 function seek(t){
- ctx.clearRect(0,0,1080,1920);
- $('grid').style.transform=`translate(${-(t*30)%90}px,${-(t*18)%90}px)`;
- const k=Math.floor(t/BT), ph=t-k*BT, sh=Math.exp(-ph*18)*7;
+ glows(t);
  const camY=whip($('stage'),$('mbg'),t,[T.s,T.f,T.n,T.end]);
- $('stage').style.transform=`translate(${(hash(k)*2-1)*sh}px,${(hash(k+9)*2-1)*sh+camY}px) scale(${1+0.03*Math.exp(-ph*12)})`;
+ const k=Math.floor(t/BT), ph=t-k*BT;
+ $('stage').style.transform=`translateY(${camY}px) scale(${1+0.006*t+0.012*Math.exp(-ph*12)})`;
+ const sway=Math.sin(t*0.9);
  // hook
- let p=env(t,-1,T.s-0.05,{ody:-200,od:.2}); set($('h0'),{...p,y:p.y-330});
- p=slam(t,-1,T.s-0.05); set($('h1'),{...p,y:-160,s:(p.s||1)*0.82});
- p=slam(t,-1,T.s-0.05,2); const pk=t<B(1)?1:1+0.18*Math.exp(-(t-B(1))*9); set($('h2'),{...p,y:40,r:-3,s:(p.s||1)*pk*0.9});
- // search
- p=env(t,T.s,T.f-0.1,{dy:-200,bl:14,d:.5,ody:-150,od:.25}); set($('sb'),{...p,y:p.y-330});
+ let p=env(t,-1,T.s-0.05,{ody:-200,od:.2}); set($('h0'),{...p,y:p.y-360});
+ p=slam(t,-1,T.s-0.05); set($('h1'),{...p,y:-200,s:(p.s||1)*0.84});
+ p=slam(t,-1,T.s-0.05,1.9); const pk=t<B(1)?1:1+0.12*Math.exp(-(t-B(1))*8);
+ set3d($('h2'),{...p,y:20,s:(p.s||1)*pk*0.88,rx:8+3*sway,ry:-10*sway,rz:-3}); shine($('h2'),t,0.6,0.8); shine($('h2'),t,2.4,0.8);
+ // search scene
+ p=env(t,T.s,T.f-0.1,{dy:-200,bl:14,d:.55,ody:-150,od:.25}); set3d($('sb'),{...p,y:p.y-360,rx:10,ry:-6*sway});
  const qn=Math.floor(seg(t,T.s+0.2,T.s+0.9)*Q.length); $('q').innerHTML=Q.slice(0,qn)+((t<T.s+1.2&&Math.floor(t*4)%2==0)?'<span class="caret"></span>':'');
- p=env(t,T.s+1.0,T.f-0.1,{dy:220,bl:14,d:.5,ody:-150,od:.25}); set($('r1'),{...p,y:p.y-80});
- p=env(t,T.s+1.15,T.f-0.1,{dy:220,bl:14,d:.5,ody:-150,od:.25}); set($('r2'),{...p,y:p.y+150});
- p=slam(t,T.s+1.75,T.f-0.1,2.4); set($('st'),{...p,y:360,r:-8});
+ p=env(t,T.s+1.0,T.f-0.1,{dy:240,bl:16,d:.55,ody:-150,od:.25}); set3d($('r1'),{...p,y:p.y-110,rx:12,ry:-8*sway});
+ p=env(t,T.s+1.15,T.f-0.1,{dy:240,bl:16,d:.55,ody:-150,od:.25}); set3d($('r2'),{...p,y:p.y+130,rx:12,ry:-8*sway});
+ p=slam(t,T.s+1.75,T.f-0.1,2.4); set3d($('st'),{...p,y:330,rz:-8,rx:10});
  // formula
- p=slam(t,T.f,T.n-0.05); set($('f0'),{...p,y:-400});
- const bx=[[ 'b1',-330,T.f+BT*2],['b2',0,T.f+BT*3],['b3',330,T.f+BT*4]];
- bx.forEach(([id,x,ti])=>{let q=env(t,ti,T.n-0.05,{dy:300,s0:.6,bl:16,d:.45,ody:-300,od:.2}); set($(id),{...q,x:x,y:q.y-40,s:(q.s||1)*1.0,r:(hash(x)*6-3)*(1-E.oCub((t-ti)/0.5))});});
- [['p1',-165,T.f+BT*2.5],['p2',165,T.f+BT*3.5]].forEach(([id,x,ti])=>{let q=slam(t,ti,T.n-0.05,2); set($(id),{...q,x,y:-40});});
- // examples flip in
+ p=env(t,T.f,T.n-0.05,{dy:40,bl:10,ody:-100,od:.2}); set($('f0'),{...p,y:p.y-420});
+ [['b1',-330,T.f+BT*2],['b2',0,T.f+BT*3],['b3',330,T.f+BT*4]].forEach(([id,x,ti],i)=>{
+   let q=env(t,ti,T.n-0.05,{dy:260,bl:16,d:.5,ody:-300,od:.2}); const fl=E.oExpo(seg(t,ti,ti+0.7));
+   set3d($(id),{...q,x:x,y:q.y-80,ry:lerp(-90,-12*sway+(i-1)*-8,fl),rx:10}); shine($(id),t,ti+0.35,0.6);});
+ [['p1',-165,T.f+BT*2.5],['p2',165,T.f+BT*3.5]].forEach(([id,x,ti])=>{let q=slam(t,ti,T.n-0.05,2); set($(id),{...q,x,y:-80});});
  [['v1',T.f+BT*5],['v2',T.f+BT*5.5],['v3',T.f+BT*6]].forEach(([id,ti])=>{const u=E.oBack(seg(t,ti,ti+0.3)); $(id).style.transform=`scaleY(${u})`; $(id).style.opacity=u;});
  // new title
- p=env(t,T.n,T.end-0.08,{dy:300,s0:.85,bl:16,d:.5,ody:-200,od:.2}); set($('r3'),{...p,y:p.y-220});
+ p=env(t,T.n,T.end-0.08,{dy:300,s0:.85,bl:16,d:.55,ody:-200,od:.2}); set3d($('r3'),{...p,y:p.y-240,rx:10,ry:-6*sway});
  const nn=Math.floor(seg(t,T.n+0.35,T.n+1.6)*NT.length); $('nt').innerHTML=NT.slice(0,nn)+((t>T.n+0.3&&t<T.n+1.9&&Math.floor(t*4)%2==0)?'<span class="caret"></span>':'');
- if(t>T.n+1.6) $('r3').style.boxShadow=`0 0 0 ${6*Math.exp(-(t-T.n-1.6)*3)+3}px #2E5BFF, 0 30px 60px rgba(46,91,255,.25)`; else $('r3').style.boxShadow='0 18px 40px rgba(0,0,0,.08)';
- [['k1',T.n+BT*4],['k2',T.n+BT*5],['k3',T.n+BT*6]].forEach(([id,ti],i)=>{let q=env(t,ti,T.end-0.08,{dx:-120,dy:0,bl:10,d:.4,od:.2}); set($(id),{...q,x:q.x-120,y:q.y+i*130+80});});
- burst(ctx,t,T.n+1.62,540,740,40,['#2E5BFF','#ffd166','#0b0b0b'],520,4);
+ $('r3').style.boxShadow=t>T.n+1.6?`0 0 0 ${5*Math.exp(-(t-T.n-1.6)*3)+3}px #2E5BFF, 0 50px 110px rgba(46,91,255,.35)`:'';
+ shine($('r3'),t,T.n+1.65,0.7);
+ [['k1',T.n+BT*4],['k2',T.n+BT*5],['k3',T.n+BT*6]].forEach(([id,ti],i)=>{let q=env(t,ti,T.end-0.08,{dx:-120,dy:0,bl:10,d:.45,od:.2}); set($(id),{...q,x:q.x-120,y:q.y+i*130+70});});
  // end
- p=env(t,T.end,null,{dy:40,bl:10}); set($('e1'),{...p,y:p.y-380});
- p=env(t,T.end+0.2,null,{dy:40,bl:10}); set($('e2'),{...p,y:p.y-230});
- p=slam(t,T.end+0.35,null,2.2); set($('e3'),{...p,y:-20,r:-3,s:(p.s||1)*(1+0.012*Math.max(0,t-T.end))});
- p=env(t,T.end+1.0,null,{dy:20,bl:8}); set($('e4'),{...p,y:p.y+520});
- burst(ctx,t,T.end+0.4,540,940,50,['#2E5BFF','#ffd166','#0b0b0b'],600,9);
- let f=0; for(const c of [T.s,T.f,T.n,T.end]){const d=t-c; if(d>=0&&d<0.07) f=0.8*(1-d/0.07);} $('fl').style.opacity=f;
- const g=$('grain'); g.style.transform=`translate(${(hash(Math.floor(t*30))*20-10)}px,${(hash(Math.floor(t*30)+7)*20-10)}px)`;
+ p=env(t,T.end,null,{dy:40,bl:10}); set($('e1'),{...p,y:p.y-400});
+ p=env(t,T.end+0.2,null,{dy:40,bl:10}); set($('e2'),{...p,y:p.y-250});
+ p=slam(t,T.end+0.35,null,2.0); set3d($('e3'),{...p,y:-20,rx:10+3*sway,ry:-12*sway,rz:-3,s:(p.s||1)*(1+0.012*Math.max(0,t-T.end))}); shine($('e3'),t,T.end+0.8,0.8); shine($('e3'),t,T.end+2.2,0.8);
+ p=env(t,T.end+1.0,null,{dy:20,bl:8}); set($('e4'),{...p,y:p.y+460});
 }
 seek(0);
 </script></body></html>

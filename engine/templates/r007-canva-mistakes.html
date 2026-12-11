@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../premium.css"><style>
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:PF;src:url(../fonts/PlayfairDisplay.ttf);font-weight:400 900}
+@font-face{font-family:PFI;src:url(../fonts/PlayfairDisplay-Italic.ttf);font-weight:400 900}
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk.ttf);font-weight:300 700}
+@font-face{font-family:Anton;src:url(../fonts/Anton.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#FBFBFD,#EEF1F8 70%,#E4E9F5);font-family:Inter;color:#0B1230}
+.a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
+.hd{font-size:100px;font-weight:900;letter-spacing:-4px;text-align:center;line-height:1}
+.bl{color:#2E5BFF}
+.lab{font-size:34px;font-weight:800;letter-spacing:8px;color:#2E5BFF}
+.card{width:860px;height:820px;border-radius:56px;white-space:normal;padding:56px}
+.pill{display:inline-block;font-size:28px;font-weight:800;letter-spacing:4px;padding:12px 24px;border-radius:999px;color:#fff;position:relative;z-index:2}
+.red{background:linear-gradient(165deg,#ff6b72,#E5484D 55%,#b8262b);box-shadow:0 14px 30px rgba(229,72,77,.35),inset 0 2px 0 rgba(255,255,255,.45)}
+.ct{font-size:78px;font-weight:900;letter-spacing:-3px;margin-top:22px;position:relative;z-index:2}
+.vis{position:relative;height:460px;margin-top:30px;z-index:2}
+.fl{position:absolute;left:0;font-size:52px;color:#0B1230;white-space:nowrap}
+.bx{position:absolute;border-radius:18px}
+.sw{position:absolute;width:150px;height:150px;border-radius:50%;box-shadow:0 16px 30px rgba(0,0,0,.15),inset 0 2px 0 rgba(255,255,255,.5)}
+.fix{position:absolute;right:0;top:0;font-size:30px;font-weight:800;padding:14px 26px;border-radius:999px;color:#fff;z-index:3}
+.big{font-size:180px;font-weight:900;letter-spacing:-7px;color:#fff;padding:0 54px 16px;border-radius:52px}
+</style></head><body>
+<div class="glow" id="g1" style="width:1000px;height:1000px;background:#c3d1ff"></div>
+<div class="glow" id="g2" style="width:800px;height:800px;background:#ffd9de;opacity:.55"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage" class="p3d">
+ <div class="a lab" id="h0">STOP DOING THIS</div>
+ <div class="a hd" id="h1">3 Canva mistakes</div>
+ <div class="a hd" id="h2" style="font-size:72px;font-weight:700;letter-spacing:-2px">that make your product<br><span class="bl">look cheap</span></div>
+ <!-- M1 fonts -->
+ <div class="a card gloss refl" id="m1"><span class="pill red">MISTAKE 01</span><div class="ct">Too many fonts</div>
+  <div class="vis"><div class="fix tile-blue" id="x1">FIX: 2 fonts max</div>
+   <div class="fl" id="f1" style="top:40px">Weekly Planner</div><div class="fl" id="f2" style="top:140px">Goals for 2027</div><div class="fl" id="f3" style="top:240px">Monday to-do list</div><div class="fl" id="f4" style="top:340px">Notes &amp; ideas</div></div><div class="sh"></div></div>
+ <!-- M2 spacing -->
+ <div class="a card gloss refl" id="m2"><span class="pill red">MISTAKE 02</span><div class="ct">No white space</div>
+  <div class="vis" id="v2"><div class="fix tile-blue" id="x2">FIX: let it breathe</div></div><div class="sh"></div></div>
+ <!-- M3 colors -->
+ <div class="a card gloss refl" id="m3"><span class="pill red">MISTAKE 03</span><div class="ct">Random colors</div>
+  <div class="vis" id="v3"><div class="fix tile-blue" id="x3">FIX: 3-color palette</div></div><div class="sh"></div></div>
+ <div class="a hd" id="e0" style="font-size:54px;letter-spacing:-2px">Save this before your next design.</div>
+ <div class="a lab" id="e2">COMMENT</div>
+ <div class="a big tile-blue refl" id="e3">CANVA<div class="sh"></div></div>
+ <div class="a" id="e5" style="font-size:36px;font-weight:600;color:#5d6a8f">I'll DM you my premium font pairs</div>
+ <div class="a" id="e4" style="font-size:32px;font-weight:800;letter-spacing:12px">CREATE LAB</div>
+</div>
+<script src="../lib.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const BT=0.5,B=k=>k*BT;
+const M=[B(5),B(11),B(17)], END=B(23);
+const fontsBad=["Anton","PFI","SG","'Comic Sans MS',cursive"], fontsGood=["PF","Inter","PF","Inter"];
+const v2=$('v2'), bxs=[]; const cols2=['#2E5BFF','#c9d6ff','#0B1230','#ffd166','#9fb6ff','#e3e8f5'];
+for(let i=0;i<6;i++){const d=document.createElement('div');d.className='bx';d.style.background=cols2[i];v2.appendChild(d);bxs.push(d);}
+const v3=$('v3'), sws=[]; const bad3=['#ff5ea8','#29d17a','#ffb000','#8b5cf6','#00c2ff','#ff6b3d'], good3=['#2E5BFF','#0B1230','#F1E9DC','#2E5BFF','#0B1230','#F1E9DC'];
+for(let i=0;i<6;i++){const d=document.createElement('div');d.className='sw';v3.appendChild(d);sws.push(d);}
+function mixc(a,b,u){const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));return `rgb(${pa.map((v,i)=>Math.round(lerp(v,pb[i],u))).join(',')})`;}
+function seek(t){
+ $('g1').style.transform=`translate(-50%,-50%) translate(${-220+90*Math.sin(t*.35)}px,${-480+70*Math.cos(t*.3)}px)`;
+ $('g2').style.transform=`translate(-50%,-50%) translate(${280+80*Math.cos(t*.4)}px,${520+60*Math.sin(t*.33)}px)`;
+ const camY=whip($('stage'),$('mbg'),t,[M[0],M[1],M[2],END]);
+ const k=Math.floor(t/BT), ph=t-k*BT;
+ $('stage').style.transform=`translateY(${camY}px) scale(${1+0.006*t+0.012*Math.exp(-ph*12)})`;
+ const sw=Math.sin(t*0.8);
+ let p=env(t,-1,M[0]-0.05,{ody:-200,od:.22}); set($('h0'),{...p,y:p.y-330});
+ p=env(t,-1,M[0]-0.05,{ody:-200,od:.22}); set($('h1'),{...p,y:p.y-200,s:(p.s||1)*(1.04-0.04*E.oCub(t/1.5))});
+ p=env(t,-1,M[0]-0.05,{ody:-200,od:.22}); const pk=t<B(1)?1:1+0.08*Math.exp(-(t-B(1))*8); set($('h2'),{...p,y:p.y-20,s:pk});
+ ['m1','m2','m3'].forEach((id,i)=>{const a=M[i], b=(i<2?M[i+1]:END)-0.05;
+   let q=env(t,a,b,{dy:600,s0:.85,bl:20,d:.7,ody:-500,od:.25,obl:24});
+   set3d($(id),{...q,y:q.y+120,rx:lerp(26,8,E.oExpo(seg(t,a,a+1.0))),ry:-12*sw,rz:i%2?1.5:-1.5,s:(q.s||1)*0.95});
+   const fx=a+BT*4.2; const u=E.oBack(seg(t,fx,fx+0.4)); const xf=$('x'+(i+1)); xf.style.transform=`scale(${u}) rotate(${-4*(1-u)}deg)`; xf.style.opacity=cl(u*2);
+   shine($(id),t,fx+0.1,0.7);});
+ // M1 fonts: jitter then align
+ const f=E.ioCub(seg(t,M[0]+BT*4,M[0]+BT*5));
+ [1,2,3,4].forEach((n,i)=>{const el=$('f'+n); const useGood=f>0.5; el.style.fontFamily=useGood?fontsGood[i]:fontsBad[i]; el.style.fontWeight=useGood?(i%2?400:700):700;
+   const jit=(1-f)*(hash(n*7+Math.floor(t*6))*2-1)*14; el.style.transform=`translate(${(1-f)*(i%2?60:-20)+jit}px,0) rotate(${(1-f)*(i-1.5)*4}deg)`; el.style.fontSize=(useGood?(i%2?40:58):[64,54,46,58][i])+'px'; el.style.color=useGood?(i%2?'#5d6a8f':'#0B1230'):['#E5484D','#8b5cf6','#0B1230','#29a36a'][i];});
+ // M2 boxes crowded -> grid
+ const g2=E.ioCub(seg(t,M[1]+BT*4,M[1]+BT*5.2));
+ bxs.forEach((d,i)=>{const cx=[20,140,90,260,330,200][i], cy=[60,30,150,110,40,200][i], cw=[260,300,280,240,300,260][i], ch=[170,150,190,160,200,150][i];
+   const gx=(i%3)*250, gy=100+Math.floor(i/3)*170, gw=220, gh=140;
+   d.style.left=lerp(cx,gx,g2)+'px'; d.style.top=lerp(cy,gy,g2)+'px'; d.style.width=lerp(cw,gw,g2)+'px'; d.style.height=lerp(ch,gh,g2)+'px'; d.style.boxShadow=`0 ${lerp(2,16,g2)}px ${lerp(4,30,g2)}px rgba(0,0,0,.12)`;});
+ // M3 swatches -> palette
+ const g3=E.ioCub(seg(t,M[2]+BT*4,M[2]+BT*5.2));
+ sws.forEach((d,i)=>{const bx=[30,200,90,380,520,300][i], by=[60,180,280,40,220,300][i]; const gx=60+(i%3)*240, gy=110+Math.floor(i/3)*190;
+   d.style.left=lerp(bx,gx,g3)+'px'; d.style.top=lerp(by,gy,g3)+'px'; d.style.background=mixc(bad3[i],good3[i],g3);});
+ // end
+ p=env(t,END,null,{dy:40,bl:10}); set($('e0'),{...p,y:p.y-400});
+ p=env(t,END+0.2,null,{dy:40,bl:10}); set($('e2'),{...p,y:p.y-250});
+ p=env(t,END+0.35,null,{s0:1.7,dy:0,bl:26,d:.55}); set3d($('e3'),{...p,y:p.y-40,rz:-3,rx:10,ry:-12*sw,s:(p.s||1)*(1+0.012*Math.max(0,t-END))}); shine($('e3'),t,END+0.8,0.8); shine($('e3'),t,END+2.2,0.8);
+ p=env(t,END+0.8,null,{dy:20,bl:8}); set($('e5'),{...p,y:p.y+250});
+ p=env(t,END+1.1,null,{dy:20,bl:8}); set($('e4'),{...p,y:p.y+460});
+}
+seek(0);
+</script></body></html>

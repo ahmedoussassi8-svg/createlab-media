@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../premium.css"><style>
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:SG;src:url(../fonts/SpaceGrotesk.ttf);font-weight:300 700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(170deg,#F3FBF8 0%,#EAF2FF 55%,#E2EAFF 100%);font-family:Inter;color:#0B1230}
+.a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
+.hd{font-size:96px;font-weight:900;letter-spacing:-4px;text-align:center;line-height:1}
+.bl{color:#2E5BFF}
+.lab{font-size:34px;font-weight:800;letter-spacing:8px;color:#1fae7a}
+.card{width:860px;height:1060px;border-radius:60px;white-space:normal;padding:60px 56px}
+.row{position:relative;z-index:2;display:flex;align-items:center;gap:28px;height:118px;border-bottom:2px solid rgba(11,18,48,.06);font-family:SG;font-size:44px;font-weight:600}
+.cb{width:66px;height:66px;border-radius:20px;border:4px solid #c8d1ea;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px;font-weight:900}
+.ring{position:absolute;right:56px;top:52px;width:150px;height:150px;z-index:3}
+.btn{font-size:64px;font-weight:900;color:#fff;padding:34px 110px;border-radius:999px;letter-spacing:-1px}
+.big{font-size:150px;font-weight:900;letter-spacing:-6px;color:#fff;padding:0 54px 16px;border-radius:52px}
+</style></head><body>
+<div class="glow" id="g1" style="width:1000px;height:1000px;background:#bfe9d9;opacity:.8"></div>
+<div class="glow" id="g2" style="width:850px;height:850px;background:#c3d1ff"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage" class="p3d">
+ <div class="a lab" id="h0">BEFORE YOU HIT PUBLISH</div>
+ <div class="a hd" id="h1">Check these 6 things</div>
+ <div class="a hd" id="h2" style="font-size:64px;font-weight:700;letter-spacing:-2px">or buyers <span class="bl">won't trust it.</span></div>
+ <div class="a card gloss refl" id="card">
+  <div style="position:relative;z-index:2;font-size:30px;font-weight:800;letter-spacing:5px;color:#5d6a8f">LISTING CHECKLIST</div>
+  <div style="position:relative;z-index:2;font-size:64px;font-weight:900;letter-spacing:-2px;margin:10px 0 24px">Ready to publish?</div>
+  <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#dfe5f3" stroke-width="14"/><circle id="arc" cx="75" cy="75" r="62" fill="none" stroke="url(#gr)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="389.6" stroke-dashoffset="389.6"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#2E5BFF"/><stop offset="1" stop-color="#1fae7a"/></linearGradient></defs><text id="pct" x="75" y="88" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#0B1230">0%</text></svg>
+  <div id="rows"></div><div class="sh"></div>
+ </div>
+ <div class="a btn tile-blue" id="btn">Publish<div class="sh"></div></div>
+ <svg class="a" id="cur" width="70" height="86" viewBox="0 0 70 86"><path d="M8 4 L8 66 L24 52 L35 78 L46 73 L35 48 L58 48 Z" fill="#0B1230" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+ <div class="a" id="ringp" style="width:200px;height:200px;border-radius:50%;border:6px solid #2E5BFF"></div>
+ <div class="a hd" id="e0" style="font-size:58px;letter-spacing:-2px">Want the full checklist?</div>
+ <div class="a lab" id="e2" style="color:#2E5BFF">COMMENT</div>
+ <div class="a big tile-blue refl" id="e3">CHECKLIST<div class="sh"></div></div>
+ <div class="a" id="e4" style="font-size:32px;font-weight:800;letter-spacing:12px">CREATE LAB</div>
+</div>
+<script src="../lib.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const BT=0.5,B=k=>k*BT;
+const C=B(5), P=B(19), END=B(24);
+const items=['Clear title: who + what','5 preview images','License in one line','What\'s included list','Delivery instructions','Fair, simple price'];
+items.forEach(s=>{const r=document.createElement('div');r.className='row';r.innerHTML='<div class="cb"></div><span>'+s+'</span>';$('rows').appendChild(r);});
+const rows=[...$('rows').children];
+function seek(t){
+ $('g1').style.transform=`translate(-50%,-50%) translate(${-240+90*Math.sin(t*.35)}px,${-460+70*Math.cos(t*.3)}px)`;
+ $('g2').style.transform=`translate(-50%,-50%) translate(${280+80*Math.cos(t*.4)}px,${520+60*Math.sin(t*.33)}px)`;
+ const camY=whip($('stage'),$('mbg'),t,[C,END]);
+ const k=Math.floor(t/BT), ph=t-k*BT;
+ $('stage').style.transform=`translateY(${camY}px) scale(${1+0.006*t+0.012*Math.exp(-ph*12)})`;
+ const sw=Math.sin(t*0.7);
+ let p=env(t,-1,C-0.05,{ody:-200,od:.22}); set($('h0'),{...p,y:p.y-330});
+ p=env(t,-1,C-0.05,{ody:-200,od:.22}); set($('h1'),{...p,y:p.y-200,s:(p.s||1)*(1.04-0.04*E.oCub(t/1.5))});
+ p=env(t,-1,C-0.05,{ody:-200,od:.22}); const pk=t<B(1)?1:1+0.1*Math.exp(-(t-B(1))*8); set($('h2'),{...p,y:p.y-60,s:pk});
+ // card in
+ p=env(t,C,END-0.06,{dy:700,s0:.85,bl:20,d:.8,ody:-500,od:.25});
+ set3d($('card'),{...p,y:p.y-30,rx:lerp(28,7,E.oExpo(seg(t,C,C+1.0))),ry:-10*sw,s:(p.s||1)*0.92});
+ // ticks one per beat
+ let done=0; rows.forEach((r,i)=>{const ti=C+BT*(2+i*2); const u=E.oBack(seg(t,ti,ti+0.3)); const cb=r.firstChild;
+   if(t>=ti){done++; cb.style.background='linear-gradient(165deg,#5b83ff,#2E5BFF 50%,#1b3fd1)'; cb.style.borderColor='transparent'; cb.textContent='✓'; cb.style.transform=`scale(${0.6+0.4*u})`; cb.style.boxShadow='0 10px 24px rgba(46,91,255,.4)'; r.lastChild.style.opacity=1;}
+   else {cb.style.background='transparent'; cb.style.borderColor='#c8d1ea'; cb.textContent=''; cb.style.transform='none'; cb.style.boxShadow='none'; r.lastChild.style.opacity=.55;}
+   const sweep=E.oCub(seg(t,ti,ti+0.4)); r.style.background=`linear-gradient(90deg,rgba(46,91,255,${0.10*(1-seg(t,ti+0.4,ti+1.0))}) ${sweep*100}%,transparent ${sweep*100}%)`; });
+ let pv=0; rows.forEach((r,i)=>{const ti=C+BT*(2+i*2); pv+=E.oCub(seg(t,ti,ti+0.35))/6;});
+ $('arc').setAttribute('stroke-dashoffset',389.6*(1-pv)); $('pct').textContent=Math.round(pv*100)+'%';
+ // publish button
+ p=env(t,P,END-0.06,{dy:200,s0:.7,bl:14,d:.5,od:.2}); const press=(t>P+1.0&&t<P+1.15)?0.92:1;
+ set3d($('btn'),{...p,y:p.y+640,rx:10,s:(p.s||1)*press}); shine($('btn'),t,P+1.15,0.6);
+ if(t>P+0.3&&t<END){const u=E.oExpo(seg(t,P+0.3,P+0.95)); set($('cur'),{x:lerp(330,40,u),y:lerp(900,680,u),s:(t>P+1.0&&t<P+1.15)?0.85:1,o:cl((t-P-0.3)/0.15)});} else set($('cur'),{o:0});
+ const rp=seg(t,P+1.05,P+1.7); set($('ringp'),{y:640,s:0.8+1.6*E.oCub(rp),o:(rp>0&&rp<1)?(1-rp):0});
+ // end
+ p=env(t,END,null,{dy:40,bl:10}); set($('e0'),{...p,y:p.y-400});
+ p=env(t,END+0.2,null,{dy:40,bl:10}); set($('e2'),{...p,y:p.y-250});
+ p=env(t,END+0.35,null,{s0:1.7,dy:0,bl:26,d:.55}); set3d($('e3'),{...p,y:p.y-60,rz:-3,rx:10,ry:-10*sw,s:(p.s||1)*(1+0.012*Math.max(0,t-END))}); shine($('e3'),t,END+0.8,0.8); shine($('e3'),t,END+2.2,0.8);
+ p=env(t,END+1.0,null,{dy:20,bl:8}); set($('e4'),{...p,y:p.y+460});
+}
+seek(0);
+</script></body></html>

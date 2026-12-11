@@ -1,0 +1,11 @@
+/* Create Lab premium layer: glossy glass, shine sweeps, reflections, 3D */
+.p3d{perspective:1800px;perspective-origin:50% 45%}
+.gloss{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(236,243,255,.78) 55%,rgba(214,228,255,.7));border:1.5px solid rgba(255,255,255,.95);box-shadow:0 50px 110px rgba(20,40,110,.22),0 8px 24px rgba(20,40,110,.10),inset 0 2px 0 #fff,inset 0 -18px 40px rgba(46,91,255,.06);backdrop-filter:blur(30px) saturate(1.4)}
+.gloss::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none;border-radius:inherit}
+.tile-blue{position:relative;overflow:hidden;background:linear-gradient(165deg,#5b83ff 0%,#2E5BFF 45%,#1b3fd1 100%);box-shadow:0 40px 90px rgba(46,91,255,.45),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -20px 40px rgba(0,0,40,.25)}
+.tile-ink{position:relative;overflow:hidden;background:linear-gradient(165deg,#3a3f52 0%,#15171f 55%,#0b0c12 100%);box-shadow:0 40px 90px rgba(10,12,25,.45),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -20px 40px rgba(0,0,0,.4)}
+.tile-blue::before,.tile-ink::before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none;border-radius:inherit}
+.sh{position:absolute;top:-20%;bottom:-20%;width:42%;left:-60%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.0) 30%,rgba(255,255,255,.65) 50%,rgba(255,255,255,0) 70%);transform:skewX(-18deg);pointer-events:none;mix-blend-mode:overlay;z-index:20}
+.refl{-webkit-box-reflect:below 14px linear-gradient(transparent 62%,rgba(255,255,255,.22))}
+.chrome{background:linear-gradient(100deg,#1b3fd1 0%,#2E5BFF 30%,#9fb6ff 47%,#ffffff 50%,#9fb6ff 53%,#2E5BFF 70%,#1b3fd1 100%);background-size:300% 100%;-webkit-background-clip:text;color:transparent}
+.glow{position:absolute;left:540px;top:960px;border-radius:50%;filter:blur(130px);pointer-events:none}
