@@ -36,3 +36,17 @@ function words(el){ // split text into word spans (keeps nested spans)
  walk(el); return out;}
 function setW(w,p){const {y=0,o=1,b=0,s=1}=p; w.style.transform=`translateY(${y}px) scale(${s})`; w.style.opacity=o; w.style.filter=b>0.15?`blur(${b}px)`:'none';}
 window.__ready=document.fonts.ready;
+// ---- extras v2 ----
+function stagger(ws,t,t0,to,gap=0.06,dy=60){ws.forEach((w,i)=>{const ti=t0+i*gap;const u=E.oExpo((t-ti)/0.55);
+  let o=cl((t-ti)/0.18), y=dy*(1-u), b=12*(1-E.oCub((t-ti)/0.4));
+  if(t<ti){o=0} if(to!=null&&t>to){const v=E.iCub((t-to)/0.3);o*=1-v;y-=80*v;b+=14*v}
+  setW(w,{y,o,b});});}
+// particle burst drawn on a canvas, deterministic
+function burst(ctx,t,t0,x,y,n,cols,spread=520,seed=1){ if(t<t0||t>t0+1.2) return; const u=(t-t0)/1.2;
+  for(let i=0;i<n;i++){const a=hash(seed*31+i)*Math.PI*2, sp=(0.35+hash(seed*17+i))*spread, g=900;
+   const px=x+Math.cos(a)*sp*E.oCub(u), py=y+Math.sin(a)*sp*E.oCub(u)+g*u*u*0.6; const s=6+hash(i+seed)*10;
+   ctx.globalAlpha=1-u; ctx.fillStyle=cols[i%cols.length]; ctx.save(); ctx.translate(px,py); ctx.rotate(u*8*hash(i)); ctx.fillRect(-s/2,-s/4,s,s/2); ctx.restore();}
+  ctx.globalAlpha=1;}
+function countUp(t,t0,t1,a,b){return Math.round(lerp(a,b,E.oCub(seg(t,t0,t1))))}
+function whip(stage,mbg,t,cuts,amp=220){let smear=0,camY=0;for(const c of cuts){const d=t-c;if(d>-0.12&&d<0.14){const k=1-Math.abs(d)/0.14;smear=Math.max(smear,60*k);camY+=(d<0?1:-1)*amp*k*k;}}
+  mbg.setAttribute('stdDeviation',`0 ${smear.toFixed(1)}`); stage.style.filter=smear>1?'url(#mb)':'none'; return camY;}

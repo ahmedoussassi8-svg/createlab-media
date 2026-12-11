@@ -58,3 +58,34 @@ for k in (4,7,11,15,19,23,27): ev+=[(pre(B(k),WS),WS,.35)]
 ev+=[(B(9),CLICK,.7),(B(13),tick(),.5),(B(13.5),tick(2600),.4),(B(19)+0.1,FLIP[:int(sr*0.5)],.3),(B(28.5)+0.2,shimmer(),.35)]
 build(15.5,ev,'r3_sfx.wav')
 print('ok')
+
+# ---- extras v2 ----
+def pop(f=900,dur=0.09):
+    n=int(sr*dur); t=np.arange(n)/sr; fr=f*np.exp(-t*25)+f*0.5
+    return (np.sin(2*np.pi*np.cumsum(fr)/sr)*np.exp(-t*45)).astype(np.float32)
+def riser(dur=1.2):
+    n=int(sr*dur); y=lp(rng.standard_normal(n).astype(np.float32),400,9000)
+    env=np.linspace(0,1,n)**3; return (y*env/(np.abs(y*env).max()+1e-9)).astype(np.float32)
+def bed(D,bpm=120,start=0.0,end=None,gain=1.0):
+    """light pulse: soft kick on beats, closed hat on offbeats, low pad"""
+    end=end or D; out=np.zeros(int(sr*D)+sr,np.float32); bt=60/bpm
+    k=boom(0.28,95,0.9); n=int(sr*0.04); hat=(rng.standard_normal(n)*np.exp(-np.arange(n)/sr*120)).astype(np.float32); hat=hat-np.convolve(hat,np.ones(8)/8,'same')
+    t=start; i=0
+    while t<end:
+        j=int(t*sr); out[j:j+len(k)]+=k[:len(out)-j]*0.55
+        jh=int((t+bt/2)*sr); out[jh:jh+len(hat)]+=hat[:max(0,len(out)-jh)]*0.18
+        t+=bt; i+=1
+    tt=np.arange(int(sr*(end-start)))/sr
+    pad=sum(np.sin(2*np.pi*f*tt)*0.5 for f in (110,164.8,220))*0.035
+    a=int(start*sr); out[a:a+len(pad)]+=pad*np.clip(tt/1.0,0,1)*np.clip((end-start-tt)/1.0,0,1)
+    return out[:int(sr*D)]*gain
+def build2(D,events,out,bedsig=None):
+    events=[e for e in events if e[1] is not None]
+    buf=np.zeros(int(sr*D)+sr,np.float32)
+    for t,s,g in events:
+        i=max(0,int(t*sr)); buf[i:i+len(s)]+=s[:len(buf)-i]*g
+    buf=buf[:int(sr*D)]
+    if bedsig is not None: buf[:len(bedsig)]+=bedsig[:len(buf)]
+    buf=buf/(np.abs(buf).max()+1e-9)*0.72
+    pcm=(buf*32767).astype(np.int16)
+    with wave.open(out,'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.stack([pcm,pcm],1).tobytes())

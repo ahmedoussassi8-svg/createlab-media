@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF3FF;font-family:Inter;color:#0E1B3D}
+.a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
+.blob{position:absolute;left:540px;top:960px;border-radius:50%;filter:blur(120px)}
+.hd{font-size:92px;font-weight:800;letter-spacing:-3.5px;text-align:center;line-height:1.02}
+.bl{color:#2E5BFF}
+.phone{width:560px;height:1080px;border-radius:84px;background:#0E1B3D;padding:18px;box-shadow:0 60px 120px rgba(14,27,61,.35),inset 0 0 0 3px #2a3a66}
+.scr{position:relative;width:100%;height:100%;border-radius:68px;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;padding:70px 44px 40px;white-space:normal}
+.dots{position:absolute;bottom:38px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:5}
+.dot{width:14px;height:14px;border-radius:7px;background:#c9d3ee}
+.cnt{position:absolute;top:30px;right:34px;background:rgba(14,27,61,.75);color:#fff;font-weight:700;font-size:24px;padding:8px 16px;border-radius:999px;z-index:5}
+.lab{font-size:30px;font-weight:800;letter-spacing:5px;color:#2E5BFF}
+.ttl{font-size:76px;font-weight:800;letter-spacing:-2.5px}
+.pg{background:#fff;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.ln{height:12px;border-radius:6px;background:#e6eaf5;margin:10px 0}
+.step{display:flex;align-items:center;gap:22px;background:#F3F6FF;border-radius:24px;padding:22px;margin-bottom:22px;font-size:32px;font-weight:700}
+.ico{width:76px;height:76px;border-radius:20px;background:#2E5BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.li{display:flex;gap:18px;align-items:center;font-size:34px;font-weight:600;margin:26px 0}
+.ck{width:52px;height:52px;border-radius:50%;background:#4ED6A0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;flex:none}
+.big{font-size:200px;font-weight:900;letter-spacing:-8px;color:#fff;background:#2E5BFF;padding:0 44px 10px;border-radius:44px}
+#fx{position:absolute;inset:0}
+#grain{position:absolute;left:-20px;top:-20px;width:1120px;height:1960px;opacity:.04;mix-blend-mode:multiply;pointer-events:none}
+</style></head><body>
+<div class="blob" id="g1" style="width:900px;height:900px;background:#b9cbff"></div>
+<div class="blob" id="g2" style="width:700px;height:700px;background:#d6f2ff"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage">
+ <div class="a hd" id="h1">Your listing has<br><span class="bl">1 photo?</span></div>
+ <div class="a lab" id="l0" style="font-size:52px;letter-spacing:6px">BUYERS NEED 5</div>
+ <div class="a" id="lbl" style="text-align:center"><div class="lab" id="lnum">01 / 05</div><div class="ttl" id="lt">The cover</div></div>
+ <div class="a phone" id="ph"><div class="scr" id="scr">
+  <div class="cnt" id="cnt">1/1</div>
+  <div class="slide" id="s0" style="background:linear-gradient(160deg,#2E5BFF,#7d95ff);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:30px;font-weight:700;letter-spacing:4px;opacity:.8">PRINTABLE</div><div style="font-size:84px;font-weight:900;letter-spacing:-3px;line-height:.95;margin:20px 0">2027<br>Budget<br>Planner</div><div class="pg" style="width:300px;height:220px;margin-top:30px;transform:rotate(-6deg);padding:24px"><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="ln" style="width:50%"></div></div></div>
+  <div class="slide" id="s1" style="background:#F3F6FF"><div style="font-size:40px;font-weight:800;margin-bottom:26px">Look inside</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+   <div class="pg" style="height:300px;padding:20px"><div style="height:80px;border-radius:10px;background:#ffd166"></div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="ln"></div></div>
+   <div class="pg" style="height:300px;padding:20px"><div class="ln"></div><div class="ln"></div><div style="height:120px;border-radius:10px;background:#c9d6ff;margin-top:14px"></div></div>
+   <div class="pg" style="height:300px;padding:20px"><div style="height:120px;border-radius:10px;background:#8fe3b8"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+   <div class="pg" style="height:300px;padding:20px"><div class="ln" style="width:50%"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div></div></div></div>
+  <div class="slide" id="s2"><div style="font-size:40px;font-weight:800;margin-bottom:30px">How it works</div><div class="step"><div class="ico">1</div>Open the Canva link</div><div class="step"><div class="ico">2</div>Edit text &amp; colors</div><div class="step"><div class="ico">3</div>Print or use on iPad</div></div>
+  <div class="slide" id="s3"><div style="font-size:40px;font-weight:800;margin-bottom:10px">What you get</div><div class="li"><div class="ck">✓</div>42 printable pages</div><div class="li"><div class="ck">✓</div>A4 + US Letter</div><div class="li"><div class="ck">✓</div>Editable Canva link</div><div class="li"><div class="ck">✓</div>PDF instructions</div></div>
+  <div class="slide" id="s4" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="width:260px;height:260px;border-radius:50%;border:10px solid #2E5BFF;display:flex;align-items:center;justify-content:center;font-size:120px;color:#2E5BFF;font-weight:900">✓</div><div style="font-size:48px;font-weight:800;margin-top:40px">Commercial use<br>license included</div><div style="font-size:30px;color:#6b7aa0;margin-top:20px">Instant download after checkout</div></div>
+  <div class="dots" id="dots"></div>
+ </div></div>
+ <div class="a hd" id="e1" style="font-size:64px">Want the 5-image checklist?</div>
+ <div class="a" id="e2" style="font-size:48px;font-weight:600;color:#6b7aa0">Comment</div>
+ <div class="a big" id="e3">IMAGES</div>
+ <div class="a" id="e4" style="font-size:34px;font-weight:800;letter-spacing:10px">CREATE LAB</div>
+ <svg class="a" id="hand" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="rgba(255,255,255,.85)" stroke="#2E5BFF" stroke-width="6"/></svg>
+</div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<canvas id="grain" width="540" height="960"></canvas>
+<script src="../lib.js"></script>
+<script>
+makeGrain(document.getElementById('grain'),255);
+const $=id=>document.getElementById(id); const ctx=$('fx').getContext('2d');
+const BT=0.5,B=k=>k*BT;
+const S=[B(5),B(9),B(13),B(17),B(21)], END=B(25);
+const names=['The cover','Inside pages','How it works','What you get','License + delivery'];
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='dot';$('dots').appendChild(d);}
+function seek(t){
+ ctx.clearRect(0,0,1080,1920);
+ $('g1').style.transform=`translate(-50%,-50%) translate(${-250+80*Math.sin(t*.4)}px,${-500+60*Math.cos(t*.3)}px)`;
+ $('g2').style.transform=`translate(-50%,-50%) translate(${280+70*Math.cos(t*.35)}px,${520+60*Math.sin(t*.45)}px)`;
+ const camY=whip($('stage'),$('mbg'),t,[S[0],END]);
+ const k=Math.floor(t/BT), ph=t-k*BT;
+ $('stage').style.transform=`translateY(${camY}px) scale(${1+0.006*t+0.012*Math.exp(-ph*12)})`;
+ // hook
+ let p=env(t,-1,S[0]-0.05,{ody:-200,od:.22}); set($('h1'),{...p,y:p.y-640});
+ p=env(t,B(1),S[0]-0.05,{dy:0,s0:1.6,bl:22,ody:-200,od:.22}); set($('l0'),{...p,y:p.y-470});
+ // phone
+ let phy=200; const inPh=E.oExpo(seg(t,-0.4,0.6)); let pp=env(t,-1,END-0.08,{ody:600,od:.3,obl:20});
+ set($('ph'),{...pp,y:pp.y+phy+(1-inPh)*200,r:lerp(-4,-1,E.oCub(t/3))+Math.sin(t*1.2)*0.6,s:0.92});
+ // which slide
+ let idx=-1; for(let i=0;i<5;i++) if(t>=S[i]) idx=i;
+ const showN=idx<0?1:idx+1; $('cnt').textContent=(idx<0?'1/1':`${showN}/5`);
+ [...$('dots').children].forEach((d,i)=>{d.style.display=idx<0?'none':'block'; d.style.width=(i===idx?40:14)+'px'; d.style.background=i===idx?'#2E5BFF':'#c9d3ee';});
+ for(let i=0;i<5;i++){const el=$('s'+i); let x;
+   if(idx<0){x=i===0?0:600;} else { const u=E.ioCub(seg(t,S[idx],S[idx]+0.35)); const from=i-idx+1, to=i-idx; x=lerp(from,to,u)*560; if(idx===0&&i===0) x=0; }
+   el.style.transform=`translateX(${x}px)`;}
+ // swipe finger
+ let hf=-1; for(let i=1;i<5;i++) if(t>=S[i]-0.25&&t<S[i]+0.35) hf=i;
+ if(hf>0){const u=seg(t,S[hf]-0.25,S[hf]+0.35); set($('hand'),{x:lerp(180,-180,E.ioCub(u)),y:phy+250,o:Math.sin(Math.PI*u)});} else set($('hand'),{o:0});
+ // label
+ if(idx>=0&&t<END){ $('lnum').textContent=`0${idx+1} / 05`; $('lt').textContent=names[idx];
+   p=env(t,S[idx],null,{dy:50,bl:14,d:.45}); const nx=idx<4?S[idx+1]-0.08:END-0.08; if(t>nx){const v=E.iCub((t-nx)/0.1);p.o*=1-v;}
+   set($('lbl'),{...p,y:p.y-600}); } else set($('lbl'),{o:0});
+ // sparkles on each slide change
+ for(let i=0;i<5;i++) burst(ctx,t,S[i]+0.3,540,1160,18,['#2E5BFF','#4ED6A0','#ffd166'],420,i+3);
+ // end
+ p=env(t,END,null,{dy:40,bl:10}); set($('e1'),{...p,y:p.y-360});
+ p=env(t,END+0.2,null,{dy:40,bl:10}); set($('e2'),{...p,y:p.y-220});
+ p=env(t,END+0.35,null,{s0:1.7,dy:0,bl:26,d:.55}); set($('e3'),{...p,y:p.y-20,r:-3,s:(p.s||1)*(1+0.012*Math.max(0,t-END))});
+ p=env(t,END+1.0,null,{dy:20,bl:8}); set($('e4'),{...p,y:p.y+520});
+ burst(ctx,t,END+0.4,540,940,50,['#2E5BFF','#4ED6A0','#ffd166'],620,11);
+ const g=$('grain'); g.style.transform=`translate(${(hash(Math.floor(t*30))*20-10)}px,${(hash(Math.floor(t*30)+7)*20-10)}px)`;
+}
+seek(0);
+</script></body></html>
