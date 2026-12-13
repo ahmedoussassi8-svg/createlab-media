@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../premium.css"><style>
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:IS;src:url(../fonts/InstrumentSerif-Italic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(175deg,#FFF6EF 0%,#F7EEFF 55%,#E9ECFF 100%);font-family:Inter;color:#1A1533}
+.a{position:absolute;left:540px;top:960px;transform:translate(-50%,-50%);white-space:nowrap}
+.hd{font-size:96px;font-weight:900;letter-spacing:-4px;text-align:center;line-height:1}
+.it{font-family:IS;font-style:italic;font-weight:400;color:#6B4BFF;letter-spacing:-1px}
+.lab{font-size:34px;font-weight:800;letter-spacing:8px;color:#6B4BFF}
+.cal{width:760px;height:560px;border-radius:56px;white-space:normal;padding:44px}
+.mon{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.mon b{font-size:64px;font-weight:900;letter-spacing:-2px}
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:30px}
+.d{height:72px;border-radius:18px;background:rgba(107,75,255,.07);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#8a84a8}
+.card{width:860px;height:200px;border-radius:44px;display:flex;align-items:center;gap:34px;padding:0 44px;white-space:normal}
+.n{position:relative;z-index:2;width:110px;height:110px;border-radius:30px;flex:none;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;color:#fff}
+.ct{position:relative;z-index:2;font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.05}
+.cs{position:relative;z-index:2;font-size:30px;color:#7a7396;margin-top:8px;font-weight:600}
+.vio{position:relative;overflow:hidden;background:linear-gradient(165deg,#9b86ff,#6B4BFF 50%,#4a2be0);box-shadow:0 40px 90px rgba(107,75,255,.45),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -20px 40px rgba(20,0,80,.25)}
+.vio::before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));border-radius:inherit}
+.coral{position:relative;overflow:hidden;background:linear-gradient(165deg,#ff9a8b,#ff6a5b 50%,#e04a3c);box-shadow:0 30px 70px rgba(255,106,91,.4),inset 0 2px 0 rgba(255,255,255,.5)}
+.fix{font-size:92px;font-weight:900;letter-spacing:-2.5px;text-align:center;line-height:1.12}
+.big{font-size:170px;font-weight:900;letter-spacing:-6px;color:#fff;padding:0 56px 16px;border-radius:56px}
+
+.a{position:absolute}
+</style></head><body>
+<div class="glow" id="g1" style="width:1000px;height:1000px;background:#ffd2c2;opacity:.8"></div>
+<div class="glow" id="g2" style="width:900px;height:900px;background:#cfc3ff"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage" class="p3d">
+ <div class="a lab" id="h0">2027 GOALS</div>
+ <div class="a hd" id="h1">Most people quit<br>by <span class="it" style="font-size:120px">February.</span></div>
+ <div class="a cal gloss refl" id="cal"><div class="mon"><b>February</b><span style="font-size:30px;font-weight:700;color:#ff6a5b" id="streak">Day 1 streak</span></div><div class="grid" id="grid"></div><div class="sh"></div></div>
+ <div class="a hd" id="m1" style="font-size:78px">Not because you're lazy.</div>
+ <div class="a lab" id="m2" style="color:#ff6a5b">3 REAL REASONS</div>
+ <div class="a card gloss" id="c1"><div class="n coral">1</div><div><div class="ct">10 goals at once</div><div class="cs">Too much. Nothing gets done.</div></div><div class="sh"></div></div>
+ <div class="a card gloss" id="c2"><div class="n coral">2</div><div><div class="ct">No plan for bad days</div><div class="cs">One tired day breaks everything.</div></div><div class="sh"></div></div>
+ <div class="a card gloss" id="c3"><div class="n coral">3</div><div><div class="ct">"I'll restart Monday"</div><div class="cs">Monday turns into March.</div></div><div class="sh"></div></div>
+ <div class="a lab" id="f0">THE FIX</div>
+ <div class="a fix" id="f1">1 goal.<br><span class="it" style="font-size:112px">A minimum day.</span><br>Restart in 24 hours.</div>
+ <div class="a hd" id="e0" style="font-size:56px;letter-spacing:-2px">Want my 90-day plan?</div>
+ <div class="a lab" id="e2">COMMENT</div>
+ <div class="a big vio refl" id="e3">PLAN<div class="sh"></div></div>
+ <div class="a" id="e4" style="font-size:32px;font-weight:800;letter-spacing:12px">CREATE LAB</div>
+</div>
+<script src="../lib.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const BT=0.5,B=k=>k*BT;
+const C=B(1),M=B(7),R=B(10),F=B(19),END=B(25);
+for(let i=1;i<=28;i++){const d=document.createElement('div');d.className='d';d.textContent=i;$('grid').appendChild(d);}
+const days=[...$('grid').children];
+function seek(t){
+ $('g1').style.transform=`translate(-50%,-50%) translate(${-230+90*Math.sin(t*.35)}px,${-480+70*Math.cos(t*.3)}px)`;
+ $('g2').style.transform=`translate(-50%,-50%) translate(${270+80*Math.cos(t*.4)}px,${500+60*Math.sin(t*.33)}px)`;
+ const camY=whip($('stage'),$('mbg'),t,[M,R,F,END]);
+ const k=Math.floor(t/BT), ph=t-k*BT; const sw=Math.sin(t*0.7);
+ $('stage').style.transform=`translateY(${camY}px) scale(${1+0.006*t+0.012*Math.exp(-ph*12)})`;
+ let p=env(t,-1,M-0.05,{ody:-200,od:.22}); set($('h0'),{...p,y:p.y-660});
+ p=env(t,-1,M-0.05,{ody:-200,od:.22}); set($('h1'),{...p,y:p.y-460,s:(p.s||1)*(1.03-0.03*E.oCub(t/1.5))});
+ // calendar: days light up then break
+ p=env(t,-0.2,M-0.05,{dy:500,bl:18,d:.8,ody:-300,od:.25}); set3d($('cal'),{...p,y:p.y+200,rx:lerp(24,10,E.oExpo(seg(t,0,1.2))),ry:-12*sw,s:(p.s||1)*0.95});
+ const lit=Math.floor(seg(t,C,C+1.6)*9); const broke=t>C+1.9;
+ days.forEach((d,i)=>{ if(i<lit&&!broke){d.style.background='linear-gradient(165deg,#9b86ff,#6B4BFF)';d.style.color='#fff';d.style.boxShadow='0 10px 20px rgba(107,75,255,.35)';}
+   else if(broke&&i<9){d.style.background=i===8?'linear-gradient(165deg,#ff9a8b,#ff6a5b)':'rgba(107,75,255,.18)';d.style.color=i===8?'#fff':'#8a84a8';d.style.boxShadow='none';}
+   else {d.style.background='rgba(107,75,255,.07)';d.style.color='#8a84a8';d.style.boxShadow='none';}});
+ if(broke){$('streak').textContent='Streak lost';} else $('streak').textContent=`Day ${Math.max(1,lit)} streak`;
+ shine($('cal'),t,C+1.6,0.7);
+ if(t>C+1.9&&t<C+2.3){$('cal').style.transform+=` translateX(${Math.sin((t-C-1.9)*60)*10}px)`;}
+ // mid
+ p=env(t,M,R-0.05,{dy:70,bl:16,ody:-120,od:.2}); set($('m1'),{...p,y:p.y-80});
+ p=env(t,M+0.5,F-0.05,{dy:30,bl:8,od:.2}); set($('m2'),{...p,y:p.y-(t>R?600:-80)});
+ [['c1',R],['c2',R+BT*3],['c3',R+BT*6]].forEach(([id,ti],i)=>{let q=env(t,ti,F-0.05,{dx:i%2?-500:500,dy:0,s0:.9,bl:18,d:.6,od:.25,ody:-200});
+   set3d($(id),{...q,y:q.y-250+i*250,rx:8,ry:(i%2?14:-14)*(1-E.oExpo(seg(t,ti,ti+0.9)))+(-6*sw)}); shine($(id),t,ti+0.4,0.6);});
+ // fix
+ p=env(t,F,END-0.05,{dy:30,bl:8,od:.2}); set($('f0'),{...p,y:p.y-330});
+ p=env(t,F+0.2,END-0.05,{dy:80,s0:1.1,bl:20,d:.7,ody:-120,od:.2}); set($('f1'),{...p,y:p.y-20});
+ // end
+ p=env(t,END,null,{dy:40,bl:10}); set($('e0'),{...p,y:p.y-400});
+ p=env(t,END+0.2,null,{dy:40,bl:10}); set($('e2'),{...p,y:p.y-250});
+ p=env(t,END+0.35,null,{s0:1.7,dy:0,bl:26,d:.55}); set3d($('e3'),{...p,y:p.y-40,rz:-3,rx:10,ry:-12*sw,s:(p.s||1)*(1+0.012*Math.max(0,t-END))}); shine($('e3'),t,END+0.8,0.8); shine($('e3'),t,END+2.2,0.8);
+ p=env(t,END+1.0,null,{dy:20,bl:8}); set($('e4'),{...p,y:p.y+460});
+}
+seek(0);
+</script></body></html>

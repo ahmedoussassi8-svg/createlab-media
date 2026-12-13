@@ -18,6 +18,12 @@ Grow from 142 Instagram followers (11 Dec 2026) toward 500 before 1 Jan 2027 and
 - NO film grain/noise overlay and NO small dot particles/confetti: Ahmed says they make the quality look weak.
 - Items with status "held" in log.json must never be published.
 
+## Sales push until 1 Jan 2027 (Ahmed's #1 priority: sales > followers)
+- Goal: at least 3 sales of The 2027 Comeback System before 1 Jan 2027 (price $19.99, rises to $24.99 on Jan 1).
+- Every day publish ONE "comeback" audience reel (people who want to keep their 2027 goals: one goal, minimum day, never miss twice, restart in 24h, 90-day plan, weekly review, January reset) + ONE seller reel (digital-product sellers). Mark comeback reels with "audience":"comeback" in log.json; they always go in the MORNING slot (12:00 UTC), seller reels in the evening slot.
+- Comeback reel captions end with a comment keyword (PLAN, STREAK, RESET, GOAL ...) and "link in bio". From 26 Dec add urgency: "$19.99 until Jan 1, then $24.99".
+- Make a new comeback reel every morning run if fewer than 2 comeback reels are pending (regardless of the seller queue).
+
 ## Output per day (minimum 1 reel; target 2 reels + 1 carousel)
 - Reel 14-18 s, 1080x1920, 30 fps, H.264 + AAC. Frame 0 already shows the hook text. Keep text inside y 260-1600, x 80-1000 (IG UI safe zone).
 - Motion rules: camera never dead-still; shots enter already moving (exponential ease-out); whip/blur transitions; hard cuts on the beat; directional motion blur; synthesized SFX (whoosh at cuts, hits on slams, clicks for cursor, ticks for typing, shimmer on end card). No crossfades, no template look.
